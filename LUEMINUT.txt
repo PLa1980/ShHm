@@ -65,13 +65,38 @@ KESKIPISTE KARTALLA (versio web 2.6)
 - Painikkeilla + ja − kartta zoomautuu pisteen ympäri, joten pisteen alla oleva paikka pysyy samana.
 - Piste näkyy kaikissa kartan tiloissa. Paikkapisteet, oma sijainti ja alueen kulmapisteet piirtyvät sen päälle.
 
-USEITA VERSIOITA SAMASSA OSOITTEESSA (versio web 2.7)
-- Pääsovellus poistaa päivittyessään enää vain omat vanhat välimuistinsa. Aiemmin se poisti kaikki muutkin saman osoitteen
-  välimuistit, jolloin samalla GitHub-tilillä olevat muut versiot (TA-laskin V1 ja V2) olisivat voineet lakata toimimasta
-  ilman verkkoa, kunnes ne avataan kerran verkossa. Muuta eroa versioon 2.6 ei ole.
+VÄLIMUISTI (versio web 2.7)
+- Sovellus poistaa päivittyessään vain omat vanhat välimuistinsa. Aiemmin se poisti kaikki saman osoitteen välimuistit,
+  jolloin saman GitHub-tilin muut verkkosovellukset olisivat voineet lakata toimimasta ilman verkkoa.
+
+VIESTINTÄ (versio web 2.8)
+- Uusi Viestintä-välilehti alapalkissa: yksi yhteinen viestiloki. "+ Lisää merkintä" tekee uuden rivin. Sarakkeet:
+  1. Aika ja päivä: tulevat puhelimen kellosta sillä hetkellä, kun merkintä lisätään. Niitä ei voi muokata.
+  2. Tapahtuma: vapaa teksti. Kenttä kasvaa tekstin mukana.
+  3. Laji: pudotusvalikko radio / viesti / lähetti / havainto.
+- Sama loki on myös jokaisen sivun lopussa (Asema, Kortti, Kolmio, TJ, PP, Kartta): siellä näkyvät kolme uusinta
+  merkintää, "Näytä aiemmat merkinnät" näyttää loput, ja "+ Lisää merkintä" lisää merkinnän suoraan lokiin.
+  Merkinnän voi siis tehdä miltä sivulta tahansa. Merkinnät tallentuvat heti (enintään 2000).
+- Kartta-sivulla kartta jättää alareunaan kapean kaistaleen, jossa näkyy lokin otsikko ja merkintöjen määrä. Napauta
+  otsikkoa: loki tulee näkyviin. Napauta uudelleen: palaat karttaan.
+- KOPIOINTI SIGNALIIN: "Kopioi kaikki" vie koko lokin tekstinä leikepöydälle. Avaa Signal, paina viestikenttää pitkään ja
+  valitse Liitä. Jokainen merkintä on omalla rivillään muodossa "4.12.2026 20.31 radio: teksti". Tyhjät rivit jätetään pois.
+  "Jaa kaikki" avaa puhelimen jakovalikon, josta voi valita suoraan Signalin.
+- Vain osa merkinnöistä: napauta rivin aikaa, jolloin rivi tulee valituksi (ajan vasemmalle tulee viiva). Painikkeissa lukee
+  silloin "Kopioi (2)", "Jaa (2)" ja "Poista (2)", ja ne koskevat vain valittuja rivejä. Napauta aikaa uudelleen poistaaksesi
+  valinnan.
+- Jos kopiointi leikepöydälle ei jostain syystä onnistu, sovellus näyttää tekstin kentässä: paina tekstiä pitkään ja
+  valitse Kopioi.
+- "Poista viimeisin" poistaa viimeisimmän merkinnän (valinnan kanssa valitut). Tekstiä sisältävän merkinnän poisto vahvistetaan
+  toisella painalluksella. Koko lokin voi tyhjentää Viestintä-välilehdeltä ("Tyhjennä loki", vahvistus).
+- Viestiloki tulee varmuuskopioon. Yötilassa tekstin voi kirjoittaa sovelluksen omalla näppäimistöllä.
+- Välimuistin nimessä on nyt sovelluksen oma osoitepolku, joten saman GitHub-tilin muut sovellukset eivät sekoitu siihen.
+  Jos jokin muu sovellus tai selain on poistanut sovelluksen välimuistin, sovellus tallentaa tiedostonsa uudelleen, kun se
+  avataan seuraavan kerran verkossa. Päivityksessä tiedostot haetaan aina palvelimelta, joten selaimen välimuistissa oleva
+  vanha versio ei enää voi jäädä voimaan.
 
 PÄIVITYS
 - Lataa GitHubiin index.html, sw.js ja manifest.webmanifest samoilla nimillä ja avaa sovellus verkossa. Kun alareunaan tulee
   ilmoitus "Uusi versio ladattu – päivitä napauttamalla", napauta sitä. Jos puhelimessa on versio 2.3 tai vanhempi,
   ilmoitusta ei vielä tule: avaa sovellus kahdesti verkossa.
-  Profiili-sivun alareunassa pitää lukea "TA-laskin web 2.7".
+  Profiili-sivun alareunassa pitää lukea "TA-laskin web 2.8".
