@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14190f">
+<title>TA-laskin – versiot</title>
+<link rel="icon" href="ta-laskin/icon-192.png">
+<style>
+/* Etusivu: linkit kolmeen sovellukseen. Jokainen sovellus on omassa kansiossaan ja asennetaan erikseen. */
+:root{--bg:#14190f;--card:#1f2719;--line:#33402a;--ink:#e8eedd;--mut:#9aa88c;--acc:#c8d96a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+main{max-width:560px;margin:0 auto}
+h1{font-size:24px;margin:8px 0 4px}
+h2{font-size:15px;margin:28px 0 6px;color:var(--acc)}
+p,li{color:var(--mut);font-size:15px}
+p{margin:6px 0 16px}
+ol{margin:0;padding-left:22px}
+li{margin:4px 0}
+.app{display:flex;gap:14px;align-items:center;min-height:84px;padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none}
+.app:active{border-color:var(--acc)}
+.app img{flex:none;width:56px;height:56px;border-radius:12px}
+.app b{display:block;font-size:18px}
+.app span{display:block;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>TA-laskin</h1>
+<p>Valitse versio. Jokainen versio on oma sovelluksensa: se asennetaan erikseen ja pitää omat tietonsa.</p>
+<a class="app" href="ta-laskin/"><img src="ta-laskin/icon-192.png" alt="" width="56" height="56"><div><b>TA-laskin</b><span>Pääsovellus: Asema, Kortti, Kolmio, TJ, PP, Kartta, Profiili</span></div></a>
+<a class="app" href="v1/"><img src="v1/icon-192.png" alt="" width="56" height="56"><div><b>TA-laskin V1</b><span>Kartta, PP, TJ, Kolmio ja muistiinpanot</span></div></a>
+<a class="app" href="v2/"><img src="v2/icon-192.png" alt="" width="56" height="56"><div><b>TA-laskin V2</b><span>Kartta, PP, TJ ja muistiinpanot</span></div></a>
+<h2>Asennus iPhoneen</h2>
+<ol>
+<li>Avaa haluamasi versio Safarissa.</li>
+<li>Paina Jaa-painiketta ja valitse "Lisää Koti-valikkoon".</li>
+<li>Avaa sovellus kerran Koti-valikosta verkon ollessa päällä. Sen jälkeen se toimii myös lentotilassa.</li>
+</ol>
+</main>
+</body>
+</html>

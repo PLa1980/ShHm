@@ -1,0 +1,77 @@
+TA-laskin (offline-verkkosovellus) – asennus iPhoneen
+
+Sovellus ei käytä verkkoa laskennassa. Verkkoyhteys tarvitaan vain kerran asennuksessa.
+
+1. Luo ilmainen GitHub-tili ja uusi julkinen repositorio, esim. "ta-laskin".
+2. Lataa tämän kansion kaikki tiedostot repositorioon (Add file -> Upload files):
+   index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png
+3. Settings -> Pages -> Source: "Deploy from a branch", haara main, kansio / (root) -> Save.
+4. Odota minuutti. Osoite on muotoa https://<tunnus>.github.io/ta-laskin/
+5. Avaa osoite iPhonen Safarissa -> Jaa-painike -> "Lisää Koti-valikkoon".
+6. Avaa sovellus kerran Koti-valikosta verkon ollessa päällä (tiedostot tallentuvat välimuistiin).
+7. Testaa: laita lentotila päälle ja avaa sovellus Koti-valikosta. Sen pitää toimia.
+
+Tiedot (profiilit, paikkapisteet, TA-kortti) tallentuvat vain tähän puhelimeen.
+Ota varmuuskopio Profiili-sivulta (Varmuuskopio -> Kopioi tiedot).
+Huom: julkinen GitHub-sivu sisältää vain ohjelman, ei sinun tietojasi.
+
+KARTTA (versio web 1.1)
+- Kartta-välilehti näyttää MML:n maastokartan. Tarvitset ilmaisen MML API-avaimen:
+  https://www.maanmittauslaitos.fi/en/node/13473  -> syötä avain Kartta -> ⚙.
+- Tallenna alueet etukäteen verkossa: Kartta -> ⚙ -> "Tallenna näkyvä alue".
+  Maastossa lentotila päälle: tallennetut kartat toimivat ilman verkkoa.
+- Päivitys: lataa uudet index.html ja sw.js GitHubiin samoilla nimillä ja avaa sovellus kahdesti verkossa.
+
+YÖTILA (versio web 2.3)
+- Puhelimen omaa näppäimistöä ja valintalistaa ei voi värittää verkkosovelluksesta. Yötilassa sovellus
+  näyttää siksi omat versionsa (punainen mustalla): numeronäppäimistön lukukentille, tekstinäppäimistön
+  nimille ja MGRS-kentille sekä oman valintalistan pudotusvalikoille.
+- Asetus: Profiili -> "Näppäimistö ja valintalistat": omat yötilassa (oletus) / omat aina / puhelimen omat aina.
+  Jos oma näppäimistö ei toimi laitteessasi odotetusti, valitse "Puhelimen omat aina".
+- Tekstinäppäimistön alarivin näppäimistökuvake vaihtaa kentän puhelimen näppäimistölle (erikoismerkit, liittäminen).
+- API-avain ja varmuuskopio käyttävät aina puhelimen näppäimistöä, jotta liittäminen onnistuu.
+- Kartan mittakaava- ja tekijätekstit, oman sijainnin merkki ja kenttien vihjetekstit ovat yötilassa punaisia.
+- Korjattu tyylivirhe, jonka takia painikkeiden ja kenttien fonttikoot eivät tulleet voimaan.
+
+SYÖTTÖ JA PIENET PARANNUKSET (versio web 2.4)
+- Lukukentät (Amet, tuuli, suunnat, etäisyydet, profiilin luvut jne.) ja PP-tunnukset avautuvat tyhjinä: kirjoita uusi arvo
+  suoraan, vanhaa ei tarvitse pyyhkiä. Entinen arvo näkyy kentässä himmeänä ja jää voimaan, jos poistut kirjoittamatta.
+  Kentän saa oikeasti tyhjäksi askelpalauttimella (tai oman näppäimistön Tyhjennä-näppäimellä).
+  Toimii sekä puhelimen että sovelluksen omalla näppäimistöllä.
+- Nimet ja MGRS-kentät toimivat kuten ennen (muokkaus paikallaan). Omassa näppäimistössä niillekin on Tyhjennä.
+- Oman näppäimistön yläpalkissa näkyy kentän entinen arvo ("oli 300"). ± aloittaa tyhjässä kentässä negatiivisen luvun.
+- Varmuuskopion palautus kysyy vahvistuksen (Palauta -> Vahvista 6 sekunnin kuluessa) ja kertoo, montako profiilia ja
+  paikkapistettä tekstissä on. Puutteellinen tai viallinen varmuuskopio ei voi enää kaataa sovellusta: puuttuvat osat
+  täytetään oletuksilla.
+- Kun uusi versio on latautunut taustalla, alareunaan tulee ilmoitus "Uusi versio ladattu – päivitä napauttamalla".
+  Tämä toimii versiosta 2.4 eteenpäin. Päivitys 2.3 -> 2.4 vaatii vielä sovelluksen avaamisen kahdesti verkossa.
+- Kartta kertoo, jos karttaruutuja ei saada ladattua (väärä avain, tai ei verkkoa eikä tallennettua aluetta).
+
+ALUERAJA KARTALLA (versio web 2.5)
+- Kartta -> Alue: napauta karttaa lisätäksesi alueen kulmapisteet. Kolmesta pisteestä alkaen raja piirtyy suljettuna alueena.
+- Vedä kulmapistettä siirtääksesi sitä. Napauta reunaviivaa lisätäksesi pisteen kahden pisteen väliin.
+- Napauta pistettä valitaksesi sen: tietoruutu näyttää pisteen MGRS-koordinaatin, ja "Poista piste" poistaa sen.
+  Ilman valintaa "Poista piste" poistaa viimeisen pisteen. "Tyhjennä alue" kysyy vahvistuksen.
+- Tietoruutu näyttää alueen pinta-alan ja piirin. Raja näkyy kaikissa kartan tiloissa, tallentuu puhelimeen ja tulee
+  mukaan varmuuskopioon. Kartan ⌖-painike kohdistaa kartan myös alueeseen. Alueita on yksi, kulmapisteitä enintään 100.
+- Kartan siirto ja zoomaus toimivat Alue-tilassa kuten ennenkin (vedä tyhjästä kohdasta, nipistä kahdella sormella).
+
+KESKIPISTE KARTALLA (versio web 2.6)
+- Kartan keskellä on pieni kiinteä piste (musta piste vaalealla kehällä, yötilassa punaisella). Se näyttää paikan, jonka
+  koordinaatti lukee kartan vasemmassa alakulmassa (esim. "KP34 34V GR 32487 07596"). Siirrä karttaa, kunnes haluamasi
+  paikka on pisteen alla, ja lue koordinaatti alakulmasta.
+- Piste ei käytä GPS:ää eikä verkkoa, joten se toimii samalla tavalla myös lentotilassa tallennetuilla kartoilla.
+  Se ei ole puhelimen sijainti, eikä sitä tallenneta mihinkään.
+- Painikkeilla + ja − kartta zoomautuu pisteen ympäri, joten pisteen alla oleva paikka pysyy samana.
+- Piste näkyy kaikissa kartan tiloissa. Paikkapisteet, oma sijainti ja alueen kulmapisteet piirtyvät sen päälle.
+
+USEITA VERSIOITA SAMASSA OSOITTEESSA (versio web 2.7)
+- Pääsovellus poistaa päivittyessään enää vain omat vanhat välimuistinsa. Aiemmin se poisti kaikki muutkin saman osoitteen
+  välimuistit, jolloin samalla GitHub-tilillä olevat muut versiot (TA-laskin V1 ja V2) olisivat voineet lakata toimimasta
+  ilman verkkoa, kunnes ne avataan kerran verkossa. Muuta eroa versioon 2.6 ei ole.
+
+PÄIVITYS
+- Lataa GitHubiin index.html, sw.js ja manifest.webmanifest samoilla nimillä ja avaa sovellus verkossa. Kun alareunaan tulee
+  ilmoitus "Uusi versio ladattu – päivitä napauttamalla", napauta sitä. Jos puhelimessa on versio 2.3 tai vanhempi,
+  ilmoitusta ei vielä tule: avaa sovellus kahdesti verkossa.
+  Profiili-sivun alareunassa pitää lukea "TA-laskin web 2.7".

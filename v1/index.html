@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TA-laskin V1">
+<meta name="theme-color" content="#14190f">
+<meta name="format-detection" content="telephone=no">
+<title>TA-laskin V1</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* VOICE: kenttävälineen kylmä asiallisuus – lyhyet suomenkieliset nimet, luvut edellä
+   IDEA: tulenjohtajan laskentakortti + tähtäimen säätönupit, oliivi metallikotelossa
+   PICTURE: iso tulosnäyttö (KORK/SIVU tai MGRS) syötteiden yläpuolella
+   COLOUR: tumma oliivi #14190f, kortti #1f2719, keltavihreä #c8d96a, merkkioranssi #e0533a; YÖ = punainen mustalla
+   TYPE: järjestelmäfontti, taulukkoluvut tabular-nums; LAYOUT: yksi sarake, alapalkki, 44 px kohteet */
+:root{--ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;--bg:#14190f;--card:#1f2719;--line:#33402a;--ink:#e8eedd;--mut:#9aa88c;--acc:#c8d96a;--hot:#e0533a;--inp:#0f130c;color-scheme:dark}
+body.night{--bg:#000;--card:#0b0000;--line:#3a0606;--ink:#ff3b2f;--mut:#a3241c;--acc:#ff3b2f;--hot:#ff3b2f;--inp:#000}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-touch-callout:none}
+button,.hold,#lock{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{font:16px/1.4 var(--ff);font-variant-numeric:tabular-nums;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(74px + env(safe-area-inset-bottom)) env(safe-area-inset-left);overflow-x:clip;-webkit-user-select:none;user-select:none}
+input,select,textarea{-webkit-user-select:text;user-select:text}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0;flex:1;letter-spacing:.02em}
+header .sub{font-size:13px;color:var(--mut);display:block;font-weight:400;letter-spacing:0}
+.ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font:700 13px/1 var(--ff)}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+main{padding:12px 14px;max-width:720px;margin:0 auto}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--mut)}
+label input,label select{margin-top:3px}
+input,select,textarea{width:100%;font:17px/1.2 var(--ff);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:9px;padding:10px;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0}
+input.bad{border-color:var(--hot)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.02em}
+.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px var(--ff);padding:0 14px;width:100%}
+.btn.pri{background:var(--acc);color:#14190f;border-color:var(--acc)}
+body.night .btn.pri{background:#3a0000;color:#ff3b2f;border-color:#ff3b2f}
+.btn.warn{border-color:var(--hot);color:var(--hot)}
+.pm{display:flex;gap:6px;margin-top:3px}.pm input{margin-top:0}.pm button{flex:none;width:44px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px var(--ff)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.dial{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.dial .k{font-size:13px;color:var(--mut)}
+.dial .v{font-size:clamp(34px,11vw,52px);font-weight:700;line-height:1.05;color:var(--acc)}
+.dial .u{font-size:14px;color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:15px}
+.facts div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0}
+.facts span:first-child{color:var(--mut)}
+.msg{min-height:22px;font-size:14px;color:var(--mut);margin:6px 2px}
+.msg.err{color:var(--hot)}
+.res{font-size:clamp(19px,6.2vw,34px);font-weight:700;color:var(--acc);text-align:center;padding:6px 0;white-space:nowrap;overflow-x:auto}
+.facts .w{grid-column:1/-1}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.seg button{min-height:44px;border:0;background:var(--card);color:var(--mut);font:600 15px var(--ff)}
+.seg button.on{background:var(--acc);color:#14190f}
+body.night .seg button.on{background:#3a0000;color:#ff3b2f}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:4px}
+th:first-child{text-align:left}
+td{padding:4px;text-align:right;border-top:1px solid var(--line)}
+td:first-child{text-align:left}
+.tk input{min-height:40px;padding:8px;font-size:16px}
+.tk td.out{white-space:nowrap;color:var(--acc);font-weight:600}
+.pp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin-bottom:8px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{min-height:58px;border:0;background:none;color:var(--mut);font:600 10.5px var(--ff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button{white-space:nowrap}nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+nav button.on{color:var(--acc)}
+#lock{position:fixed;inset:0;z-index:20;background:#000;display:none;place-items:center;touch-action:none}
+#lock.on{display:grid}
+#lock .lk{color:#555;text-align:center;font-size:15px;transition:opacity .3s}
+#lock.dark .lk{opacity:0}
+#lock svg{width:120px;height:120px}
+#ring{transition:stroke-dashoffset .1s linear}
+.hold{position:relative;overflow:hidden}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--hot);opacity:.35}
+details summary{min-height:44px;display:flex;align-items:center;color:var(--mut);cursor:pointer}
+textarea{min-height:120px;font-size:13px}
+.note{font-size:13px;color:var(--mut)}
+#mapWrap{position:relative;overflow:hidden;background:#262b22;touch-action:none;height:60vh;-webkit-user-select:none;user-select:none}
+#tiles{position:absolute;inset:0}#tiles img{position:absolute;pointer-events:none;-webkit-user-drag:none;max-width:none}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mt{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;pointer-events:none}
+.mt .grp{display:flex;gap:6px;pointer-events:auto}
+#mArea{flex-basis:100%}#mArea[hidden]{display:none}
+.mz{position:absolute;right:8px;top:40%;display:flex;flex-direction:column;gap:6px}.mz .mb{font-size:22px}
+.mb{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(20,25,15,.9);color:var(--ink);font:600 14px var(--ff)}
+.mb.on{background:var(--acc);color:#14190f;border-color:var(--acc)}
+body.night .mb{background:rgba(0,0,0,.9)}body.night .mb.on{background:#3a0000;color:#ff3b2f}
+#mInfo{position:absolute;left:8px;right:8px;bottom:24px;background:rgba(20,25,15,.93);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.35}
+#mInfo:empty{display:none}#mInfo b{color:var(--acc)}
+body.night #mInfo{background:rgba(0,0,0,.93)}
+.attr,#scale{position:absolute;bottom:3px;font-size:11px;color:#111;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:3px}
+.attr{right:6px}#scale{left:8px}
+body.night #tiles{filter:grayscale(1) brightness(.45) sepia(1) hue-rotate(-50deg) saturate(5)}
+body.mapon main{padding:0;max-width:none}
+#mSet{margin:12px 14px}
+.prog{height:8px;border-radius:4px;background:var(--inp);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tri{position:relative;max-width:460px;margin:0 auto 12px;aspect-ratio:1/0.92}
+.tri svg{position:absolute;inset:0;width:100%;height:100%}
+.tri .f{position:absolute;width:46%;text-align:center}
+.tri .f label{font-weight:600}.tri .f input{text-align:center;font-size:22px;font-weight:700}
+.tri .f.calc input{color:var(--acc);border-color:var(--acc)}
+.tri .ft{left:27%;top:14%}.tri .fl{left:2%;bottom:4%}.tri .fr{right:2%;bottom:4%}
+.tri .op{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font-size:28px;color:var(--mut)}
+/* YÖTILAN VIIMEISTELY: kartan mittakaava- ja tekijäteksti, kartan tausta ja tekstin valintaväri eivät saa loistaa vaaleina */
+body.night .attr,body.night #scale{color:#ff3b2f;background:rgba(0,0,0,.8)}
+body.night #mapWrap{background:#0a0000}
+body.night ::selection{background:#5c0a06;color:#ff8a80}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.6}
+/* OMA NÄPPÄIMISTÖ JA VALINTALISTA: puhelimen omia ei voi värittää verkkosivulta, joten yötilassa (tai asetuksen mukaan aina)
+   näytetään nämä. Värit tulevat teemamuuttujista, eli yötilassa punainen mustalla. Logiikka: Ui-moduuli skriptin lopussa. */
+body.cui label{cursor:pointer;touch-action:manipulation}
+body.cui label select{pointer-events:none}
+body.kbon{padding-bottom:calc(var(--kbh,300px) + 16px)}
+#kb{position:fixed;left:0;right:0;bottom:0;z-index:10;display:none;background:var(--bg);border-top:1px solid var(--line);padding:0 4px calc(6px + env(safe-area-inset-bottom));touch-action:none}
+#kb.on{display:block}
+.kt,.kr{display:flex;gap:4px;max-width:720px;margin:0 auto 4px}
+.kt{align-items:center;min-height:44px;padding:4px 2px 0 6px}
+.kt span{flex:1;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt #kbOld{flex:none;margin:0 4px;color:var(--ink);font-weight:600}
+.kt #kbOld:empty{display:none}
+#kb button{flex:1 1 0;min-height:44px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 19px/1 var(--ff)}
+#kb.num .kr button{min-height:54px;font-size:25px}
+#kb button.fn{font-size:15px;color:var(--mut)}
+#kb.num .kr button.fn{font-size:22px}
+#kb .kt button{flex:none;min-height:36px;padding:0 16px;font-size:15px}
+#kb button.go,#kb button.lit{background:var(--acc);color:#14190f;border-color:var(--acc)}
+body.night #kb button.go,body.night #kb button.lit{background:#3a0000;color:#ff3b2f;border-color:#ff3b2f}
+#kb button.dn{background:var(--line)}
+#kb button.go.dn{opacity:.7}
+body.night #kb button.go.dn{background:#6a0000;opacity:1}
+#kb button.off{opacity:.22}
+#kb svg{display:block;margin:auto;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#sh{position:fixed;inset:0;z-index:12;display:none}
+#sh.on{display:block}
+.shb{position:absolute;inset:0;background:rgba(0,0,0,.62);touch-action:none}
+.shp{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:82%;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+.shh{flex:none;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line)}
+.shh span{flex:1;font-weight:700}
+.shh button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--ff)}
+.shg{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.shg::-webkit-scrollbar{display:none}
+.shg:empty{display:none}
+.shg button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:600 13px var(--ff);white-space:nowrap}
+.shl{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 8px 8px}
+.shl .gh{position:sticky;top:0;z-index:1;background:var(--bg);color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:12px 6px 6px;border-bottom:1px solid var(--line)}
+.shl button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:16px/1.25 var(--ff);font-variant-numeric:tabular-nums;text-align:left}
+.shl button span{flex:1}
+.shl button.on{color:var(--acc);font-weight:700}
+.shl button.on::after{content:"✓";flex:none}
+.shl button:active{background:var(--card)}
+/* PÄIVITYSILMOITUS: näkyy alapalkin yläpuolella, kun uusi versio on latautunut taustalla */
+#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));z-index:7;width:calc(100% - 16px);max-width:704px}
+#upd[hidden]{display:none}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* MUISTIINPANOT: joka toimintosivun lopussa oma taulukko (aika ja päivä, tapahtuma, laji). Rivin korkeus kasvaa tekstin mukana.
+   Otsikkopalkin kynäpainike vie sivun muistiinpanoihin; sen kulmassa näkyy sivun rivien määrä. */
+#bNote{position:relative}
+#nCnt{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--acc);color:#14190f;font:700 11px/19px var(--ff);font-style:normal;text-align:center}
+#nCnt:empty{display:none}
+body.night #nCnt{background:#3a0000;color:#ff3b2f;box-shadow:0 0 0 1px #ff3b2f}
+.nt{padding:10px 8px}
+.nt[hidden]{display:none}
+#n-map{margin:12px 14px}
+.nth{display:flex;align-items:baseline;gap:8px;margin:0 4px 6px;font-weight:700}
+.nth span{font-weight:400;font-size:13px;color:var(--mut)}
+.ntb{table-layout:fixed;margin-bottom:8px}
+.ntb[hidden]{display:none}
+.ntb th,.ntb td{padding:3px;text-align:left;vertical-align:top}
+.ntb th:nth-child(1){width:78px}.ntb th:nth-child(3){width:106px}
+.nts{display:block;width:100%;min-height:44px;padding:5px 0 2px 5px;white-space:nowrap;border:0;border-radius:6px;background:none;color:var(--mut);font:11px/1.25 var(--ff);font-variant-numeric:tabular-nums;text-align:left}
+.nts b{display:block;font-size:15px;color:var(--ink)}
+.ntb tr.sel .nts{box-shadow:inset 3px 0 0 var(--acc)}
+.ntb tr.sel .nts b{color:var(--acc)}
+.ntb textarea{display:block;min-height:44px;height:44px;padding:10px 7px;font-size:16px;line-height:1.3;resize:none;overflow:hidden}
+.ntb label{font-size:inherit;color:inherit}
+.ntb select{margin:0;font-size:16px;padding:10px 2px 10px 6px}
+.nt .btn{min-height:44px;font-size:15px}
+.nt .row{margin-top:8px}
+.nt .msg{margin:8px 4px 0}
+.nt .note{margin:4px 4px 0}
+/* kopioitava teksti käsin valittavaksi: Asetukset-sivulla aina, muilla sivuilla vain jos kopiointi leikepöydälle ei onnistu */
+.nv{display:block;margin-top:8px;min-height:44px;padding:8px;font-size:16px;line-height:1.3;resize:none}   /* 16 px: iPhone ei lähennä sivua, kun kenttään kosketaan */
+.nv[hidden]{display:none}
+/* hyvin kapea näyttö (alle 360 px): aika ja laji samalle riville, tapahtuma niiden alle koko leveydelle */
+@media(max-width:359px){.ntb thead{display:none}.ntb,.ntb tbody{display:block}
+  .ntb tr{display:grid;grid-template-columns:minmax(0,1fr) 112px;border-top:1px solid var(--line);padding:3px 0}
+  .ntb td{border-top:0}.ntb td:nth-child(1){grid-area:1/1}.ntb td:nth-child(3){grid-area:1/2}.ntb td:nth-child(2){grid-area:2/1/3/3}
+  .nts{display:flex;align-items:baseline;gap:8px;padding-top:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Kartta<span class="sub" id="sub"></span></h1>
+  <button class="ib" id="bNote" aria-label="Muistiinpanot"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><i id="nCnt"></i></button>
+  <button class="ib" id="bNight" aria-label="Yötila">YÖ</button>
+  <button class="ib" id="bLock" aria-label="Lukitse"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+</header>
+<main>
+<!-- TJ -->
+<section id="s-tj">
+  <div class="seg" id="tjMode"><button data-m="ta" class="on">TA: suunta + etäisyys</button><button data-m="pp">PP-leikkaus</button></div>
+  <div class="card"><div class="k note">Kohteen sijainti</div><div class="res mono" id="tjRes">–</div><div class="facts" id="tjFacts"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="bCopy">Kopioi MGRS</button></div></div>
+  <div class="msg" id="msgTj"></div>
+  <div class="card">
+    <div class="seg" id="unitSeg"><button data-u="piiru" class="on">Piirut (6000)</button><button data-u="mil">MILS (6400)</button></div>
+    <div id="tjTa">
+      <label>Oma sijainti (MGRS)<input id="own" class="mono" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="35V LG 85700 72126"></label>
+      <div class="grid" style="margin-top:10px">
+        <label>Suunta<input id="brg" data-dash inputmode="decimal" placeholder="1350"></label>
+        <label>Etäisyys (m)<input id="dist" inputmode="decimal"></label>
+      </div>
+      <p class="note" id="refNote"></p>
+    </div>
+    <div id="tjPp" hidden>
+      <div class="grid">
+        <label>PP A (tunnus)<input id="ppA" data-fresh autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6"></label>
+        <label>Suunta A<input id="brgA" data-dash inputmode="decimal" placeholder="1000"></label>
+        <label>PP B (tunnus)<input id="ppB" data-fresh autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6"></label>
+        <label>Suunta B<input id="brgB" data-dash inputmode="decimal" placeholder="5581"></label>
+      </div>
+      <p class="note">PP-suunnat ovat karttasuuntia (astemitalla kartalta), joten korjauksia ei käytetä.</p>
+    </div>
+  </div>
+  <p class="note">Suunnan voi kirjoittaa muodossa 1350 tai 13-50.</p>
+  <div class="card nt" id="n-tj" data-pg="tj">
+    <div class="nth">Muistiinpanot<span id="nc-tj"></span></div>
+    <table class="ntb" id="nt-tj" hidden><thead><tr><th>Aika</th><th>Tapahtuma</th><th>Laji</th></tr></thead><tbody id="nb-tj"></tbody></table>
+    <button type="button" class="btn" data-nadd>+ Lisää muistiinpano</button>
+    <div id="nx-tj" hidden>
+      <div class="row"><button type="button" class="btn" data-ncopy>Kopioi kaikki</button><button type="button" class="btn" data-nshare hidden>Jaa kaikki</button></div>
+      <div class="row"><button type="button" class="btn" data-ndel>Poista viimeisin</button><button type="button" class="btn warn" data-nclr>Tyhjennä</button></div>
+    </div>
+    <div class="msg" id="nm-tj"></div>
+    <textarea class="nv" id="nv-tj" readonly data-syskb hidden aria-label="Kopioitava teksti"></textarea>
+    <p class="note">Aika ja päivä tulevat puhelimen kellosta. Kopioi vie rivit leikepöydälle – liitä ne esimerkiksi Signal-viestiin. Napauta rivin aikaa valitaksesi rivin: Kopioi, Jaa ja Poista koskevat silloin vain valittuja rivejä.</p>
+  </div>
+</section>
+
+<!-- PP -->
+<section id="s-pp">
+  <div class="card">
+    <div class="grid">
+      <label>Viite (TA-suunta)<select id="ref"><option value="KOK">Kok – kompassi, kokonaiskorjaus</option><option value="K">K – kartalta mitattu</option><option value="T">T – napapohjoinen</option></select></label>
+      <label>Oma korj.<input id="ucorr" data-neg inputmode="decimal" value="0"></label>
+    </div>
+    <div class="note" style="margin:10px 0 6px">Kartan reunatiedot (piirua)</div>
+    <div class="grid">
+      <label>Kok 34<input id="kok34" data-neg inputmode="decimal"></label>
+      <label>Kartan vuosi<input id="kyear" inputmode="numeric"></label>
+      <label>Vuotuinen muutos<input id="kann" data-neg inputmode="decimal"></label>
+    </div>
+    <p class="note" id="kokInfo"></p>
+    <p class="note">Kaikki koordinaatit ja suunnat ovat KP34-ruudukossa (kaistapohjoinen, vyöhyke 34). Muun vyöhykkeen MGRS muunnetaan KP34:ään. Kok koskee vain TA-laskentaa: karttasuunta = kompassisuunta + Kok 34. Arvot päivitetään vuotuisella muutoksella tähän vuoteen. Oma korj. = käsisuuntakehän henkilökohtainen virhe valitussa yksikössä, käytetään Kok-viitteellä. PP-suunnat ovat KP34-karttasuuntia, eikä niihin lisätä korjauksia.</p>
+  </div>
+  <div class="msg" id="msgPp"></div>
+  <div class="card" id="ppList"></div>
+  <div class="card nt" id="n-pp" data-pg="pp">
+    <div class="nth">Muistiinpanot<span id="nc-pp"></span></div>
+    <table class="ntb" id="nt-pp" hidden><thead><tr><th>Aika</th><th>Tapahtuma</th><th>Laji</th></tr></thead><tbody id="nb-pp"></tbody></table>
+    <button type="button" class="btn" data-nadd>+ Lisää muistiinpano</button>
+    <div id="nx-pp" hidden>
+      <div class="row"><button type="button" class="btn" data-ncopy>Kopioi kaikki</button><button type="button" class="btn" data-nshare hidden>Jaa kaikki</button></div>
+      <div class="row"><button type="button" class="btn" data-ndel>Poista viimeisin</button><button type="button" class="btn warn" data-nclr>Tyhjennä</button></div>
+    </div>
+    <div class="msg" id="nm-pp"></div>
+    <textarea class="nv" id="nv-pp" readonly data-syskb hidden aria-label="Kopioitava teksti"></textarea>
+    <p class="note">Aika ja päivä tulevat puhelimen kellosta. Kopioi vie rivit leikepöydälle – liitä ne esimerkiksi Signal-viestiin. Napauta rivin aikaa valitaksesi rivin: Kopioi, Jaa ja Poista koskevat silloin vain valittuja rivejä.</p>
+  </div>
+</section>
+
+<!-- TA-KOLMIO -->
+<section id="s-kolmio">
+  <div class="tri">
+    <svg viewBox="0 0 100 92" preserveAspectRatio="none"><path d="M50 3 L97 89 L3 89 Z" fill="var(--card)" stroke="var(--line)" stroke-width="1"/><path d="M14 52 H86" stroke="var(--mut)" stroke-width=".8"/></svg>
+    <div class="f ft" id="fMm"><label>Maalin koko (mm)<input id="kMm" inputmode="decimal"></label></div>
+    <div class="f fl" id="fMrad"><label>Koko (mrad)<input id="kMrad" inputmode="decimal"></label></div>
+    <div class="op">×</div>
+    <div class="f fr" id="fDist"><label>Etäisyys (m)<input id="kDist" inputmode="decimal"></label></div>
+  </div>
+  <div class="card">
+    <label>Tunnettu koko<select id="kPre"><option value="">– valitse –</option></select></label>
+    <div class="msg" id="msgKo"></div>
+    <div class="row"><button class="btn" id="kClr">Tyhjennä</button></div>
+  </div>
+  <div class="card note">
+    Syötä kaksi arvoa, niin kolmas lasketaan (korostettu).<br>
+    Etäisyys (m) = koko (mm) ÷ koko (mrad) · Koko (mm) = koko (mrad) × etäisyys (m) · Koko (mrad) = koko (mm) ÷ etäisyys (m).<br>
+    Mitat ovat nimellisarvoja (versiot ja varustus vaihtelevat). Mittaa samaa mittaa kuin valitsit: korkeus, leveys edestä tai pituus sivulta.
+  </div>
+  <div class="card nt" id="n-kolmio" data-pg="kolmio">
+    <div class="nth">Muistiinpanot<span id="nc-kolmio"></span></div>
+    <table class="ntb" id="nt-kolmio" hidden><thead><tr><th>Aika</th><th>Tapahtuma</th><th>Laji</th></tr></thead><tbody id="nb-kolmio"></tbody></table>
+    <button type="button" class="btn" data-nadd>+ Lisää muistiinpano</button>
+    <div id="nx-kolmio" hidden>
+      <div class="row"><button type="button" class="btn" data-ncopy>Kopioi kaikki</button><button type="button" class="btn" data-nshare hidden>Jaa kaikki</button></div>
+      <div class="row"><button type="button" class="btn" data-ndel>Poista viimeisin</button><button type="button" class="btn warn" data-nclr>Tyhjennä</button></div>
+    </div>
+    <div class="msg" id="nm-kolmio"></div>
+    <textarea class="nv" id="nv-kolmio" readonly data-syskb hidden aria-label="Kopioitava teksti"></textarea>
+    <p class="note">Aika ja päivä tulevat puhelimen kellosta. Kopioi vie rivit leikepöydälle – liitä ne esimerkiksi Signal-viestiin. Napauta rivin aikaa valitaksesi rivin: Kopioi, Jaa ja Poista koskevat silloin vain valittuja rivejä.</p>
+  </div>
+</section>
+
+<!-- KARTTA -->
+<section id="s-map">
+  <div id="mapWrap">
+    <div id="tiles"></div><svg id="ov"></svg>
+    <div class="mt">
+      <div class="grp" id="mModes"><button class="mb on" data-mm="pan">Siirrä</button><button class="mb" data-mm="add">+PP</button><button class="mb" data-mm="meas">Mittaa</button><button class="mb" data-mm="area">Alue</button></div>
+      <div class="grp"><button class="mb" id="mFit" aria-label="Näytä pisteet">⌖</button><button class="mb" id="mGear" aria-label="Kartta-asetukset">⚙</button></div>
+      <div class="grp" id="mArea" hidden><button class="mb" id="mVDel">Poista piste</button><button class="mb" id="mAClr">Tyhjennä alue</button></div>
+    </div>
+    <div class="mz"><button class="mb" id="mIn" aria-label="Lähennä">+</button><button class="mb" id="mOut" aria-label="Loitonna">−</button></div>
+    <div id="mInfo"></div><div id="scale"></div><div class="attr">© Maanmittauslaitos</div>
+  </div>
+  <div class="card" id="mSet" hidden>
+    <label>MML API-avain<input id="mKey" data-syskb autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="liitä avain tähän"></label>
+    <p class="note">Avain on ilmainen: <a href="https://www.maanmittauslaitos.fi/en/node/13473" style="color:var(--acc)">MML:n ohje API-avaimesta</a>. Avain tallentuu vain tähän puhelimeen.</p>
+    <label>Tallennettava tarkkuus<select id="mDet"><option value="12">2 m (normaali)</option><option value="13">1 m (tarkka)</option><option value="14">0,5 m (erittäin tarkka)</option></select></label>
+    <p class="note" id="mEst"></p>
+    <div class="prog"><i id="mBar"></i></div>
+    <div class="row"><button class="btn pri" id="mDl">Tallenna näkyvä alue</button><button class="btn" id="mStop" hidden>Keskeytä</button></div>
+    <p class="note" id="mStore"></p>
+    <button class="btn warn" id="mClear">Tyhjennä tallennetut kartat</button>
+    <p class="note">Karttoja haettaessa MML:n palvelin näkee haetun alueen ja IP-osoitteen. Tallenna alueet etukäteen ja käytä puhelinta maastossa lentotilassa.</p>
+  </div>
+  <div class="card nt" id="n-map" data-pg="map" hidden>
+    <div class="nth">Muistiinpanot<span id="nc-map"></span></div>
+    <table class="ntb" id="nt-map" hidden><thead><tr><th>Aika</th><th>Tapahtuma</th><th>Laji</th></tr></thead><tbody id="nb-map"></tbody></table>
+    <button type="button" class="btn" data-nadd>+ Lisää muistiinpano</button>
+    <div id="nx-map" hidden>
+      <div class="row"><button type="button" class="btn" data-ncopy>Kopioi kaikki</button><button type="button" class="btn" data-nshare hidden>Jaa kaikki</button></div>
+      <div class="row"><button type="button" class="btn" data-ndel>Poista viimeisin</button><button type="button" class="btn warn" data-nclr>Tyhjennä</button></div>
+    </div>
+    <div class="msg" id="nm-map"></div>
+    <textarea class="nv" id="nv-map" readonly data-syskb hidden aria-label="Kopioitava teksti"></textarea>
+    <p class="note">Aika ja päivä tulevat puhelimen kellosta. Kopioi vie rivit leikepöydälle – liitä ne esimerkiksi Signal-viestiin. Napauta rivin aikaa valitaksesi rivin: Kopioi, Jaa ja Poista koskevat silloin vain valittuja rivejä.</p>
+  </div>
+</section>
+
+<!-- ASETUKSET -->
+<section id="s-prof">
+  <div class="card nt" id="n-all" data-pg="all">
+    <div class="nth">Kaikki muistiinpanot<span id="nc-all"></span></div>
+    <div id="nx-all" hidden>
+      <textarea class="nv" id="nv-all" readonly data-syskb aria-label="Kaikki muistiinpanot tekstinä"></textarea>
+      <div class="row"><button type="button" class="btn" data-ncopy>Kopioi kaikki</button><button type="button" class="btn" data-nshare hidden>Jaa kaikki</button></div>
+    </div>
+    <div class="msg" id="nm-all"></div>
+    <p class="note">Kaikkien sivujen muistiinpanot aikajärjestyksessä. Kopioi vie ne leikepöydälle – liitä esimerkiksi Signal-viestiin. Jaa avaa puhelimen jakovalikon. Tekstin voi myös valita kentästä painamalla sitä pitkään.</p>
+  </div>
+  <div class="msg" id="msgP"></div>
+  <details class="card"><summary>Varmuuskopio</summary>
+    <p class="note">Kopioi teksti talteen tai liitä aiemmin tallennettu teksti ja paina Palauta. Varmuuskopiossa ovat paikkapisteet, sijainnit, asetukset, kartan alueraja ja muistiinpanot. MML API-avain ei tule varmuuskopioon, vaan nykyinen avain säilyy palautuksessa. Myös TA-laskimen pääsovelluksen varmuuskopion voi palauttaa tähän.</p>
+    <textarea id="bk" data-syskb class="mono" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="bExp">Kopioi tiedot</button><button class="btn" id="bImp">Palauta</button></div>
+  </details>
+  <div class="card">
+    <label>Näppäimistö ja valintalistat<select id="kbdSel"><option value="night">Sovelluksen omat yötilassa</option><option value="always">Sovelluksen omat aina</option><option value="off">Puhelimen omat aina</option></select></label>
+    <p class="note">Puhelimen näppäimistö ja valintalista eivät muutu punaisiksi yötilassa, joten sovellus näyttää silloin omansa. Tekstinäppäimistön alarivin näppäimistökuvake vaihtaa kentän puhelimen näppäimistölle. API-avain ja varmuuskopio käyttävät aina puhelimen näppäimistöä, jotta liittäminen onnistuu.</p>
+  </div>
+  <div class="card">
+    <button class="btn warn hold" id="bReset"><i></i><span>Pidä 10 s: tehdasnollaus</span></button>
+    <p class="note">Poistaa paikkapisteet, sijainnit, alueen, muistiinpanot, API-avaimen ja tallennetut kartat tästä laitteesta.</p>
+  </div>
+  <p class="note" id="ver"></p>
+</section>
+</main>
+
+<nav id="nav">
+  <button data-s="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Kartta</button>
+  <button data-s="pp"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>PP</button>
+  <button data-s="tj"><svg viewBox="0 0 24 24"><path d="M12 3l3 7-3 11-3-11z"/><circle cx="12" cy="10" r="1.5"/></svg>TJ</button>
+  <button data-s="kolmio"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M7 13h10"/></svg>Kolmio</button>
+  <button data-s="prof"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 12h1M11 12h9M4 17h7M17 17h3"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>Asetukset</button>
+</nav>
+
+<button type="button" class="btn pri" id="upd" hidden>Uusi versio ladattu – päivitä napauttamalla</button>
+
+<!-- OMA NÄPPÄIMISTÖ (näppäimet piirtää Ui-moduuli) -->
+<div id="kb" role="group" aria-label="Näppäimistö">
+  <div class="kt"><span id="kbLab"></span><span id="kbOld"></span><button type="button" tabindex="-1" data-a="clr" class="fn">Tyhjennä</button><button type="button" tabindex="-1" data-a="done" class="go">Valmis</button></div>
+  <div id="kbKeys"></div>
+</div>
+<!-- OMA VALINTALISTA (korvaa puhelimen pudotusvalikon) -->
+<div id="sh">
+  <div class="shb"></div>
+  <div class="shp" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="shh"><span id="shT"></span><button type="button" id="shX">Sulje</button></div>
+    <div class="shg" id="shG"></div>
+    <div class="shl" id="shL" role="listbox"></div>
+  </div>
+</div>
+
+<div id="lock"><div class="lk">
+  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#222" stroke-width="6"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="#666" stroke-width="6" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg>
+  <div id="lkTxt">LUKITTU – pidä sormea 3 s</div></div></div>
+
+<script>
+// ===== TA-laskin: laskentaydin (ballistiikka + MGRS), siirretty laitteen Lua-koodista =====
+const Core = (() => {
+const {sqrt,sin,cos,tan,atan,atan2,abs,floor,PI,exp,log,asin} = Math;
+// ---------- Ballistiikka ----------
+const G=9.80665, GRAIN=0.00006479891, INCH=0.0254, FPS=0.3048, BC_SI=703.0695796, RHO_STD=1.2250;
+const MRAD=1000, MOA=10800/PI, PIIRU=6000/(2*PI);
+const G1=[[0,.2629],[.05,.2558],[.1,.2487],[.15,.2413],[.2,.2344],[.25,.2278],[.3,.2214],[.35,.2155],[.4,.2104],[.45,.2061],[.5,.2032],[.55,.202],[.6,.2034],[.7,.2165],[.725,.223],[.75,.2313],[.775,.2417],[.8,.2546],[.825,.2706],[.85,.2901],[.875,.3136],[.9,.3415],[.925,.3734],[.95,.4084],[.975,.4448],[1,.4805],[1.025,.5136],[1.05,.5427],[1.075,.5677],[1.1,.5883],[1.125,.6053],[1.15,.6191],[1.2,.6393],[1.25,.6518],[1.3,.6589],[1.35,.6621],[1.4,.6625],[1.45,.6607],[1.5,.6573],[1.55,.6528],[1.6,.6474],[1.65,.6413],[1.7,.6347],[1.75,.628],[1.8,.621],[1.85,.6141],[1.9,.6072],[1.95,.6003],[2,.5934],[2.05,.5867],[2.1,.5804],[2.15,.5743],[2.2,.5685],[2.25,.563],[2.3,.5577],[2.35,.5527],[2.4,.5481],[2.45,.5438],[2.5,.5397],[2.6,.5325],[2.7,.5264],[2.8,.5211],[2.9,.5168],[3,.5133],[3.1,.5105],[3.2,.5084],[3.3,.5067],[3.4,.5054],[3.5,.504],[3.6,.503],[3.7,.5022],[3.8,.5016],[3.9,.501],[4,.5006],[4.2,.4998],[4.4,.4995],[4.6,.4992],[4.8,.499],[5,.4988]];
+const G7=[[0,.1198],[.05,.1197],[.1,.1196],[.15,.1194],[.2,.1193],[.25,.1194],[.3,.1194],[.35,.1194],[.4,.1193],[.45,.1193],[.5,.1194],[.55,.1193],[.6,.1194],[.65,.1197],[.7,.1202],[.725,.1207],[.75,.1215],[.775,.1226],[.8,.1242],[.825,.1266],[.85,.1306],[.875,.1368],[.9,.1464],[.925,.166],[.95,.2054],[.975,.2993],[1,.3803],[1.025,.4015],[1.05,.4043],[1.075,.4034],[1.1,.4014],[1.125,.3987],[1.15,.3955],[1.2,.3884],[1.25,.381],[1.3,.3732],[1.35,.3657],[1.4,.358],[1.5,.344],[1.55,.3376],[1.6,.3315],[1.65,.326],[1.7,.3209],[1.75,.316],[1.8,.3117],[1.85,.3078],[1.9,.3042],[1.95,.301],[2,.298],[2.05,.2951],[2.1,.2922],[2.15,.2892],[2.2,.2864],[2.25,.2835],[2.3,.2807],[2.35,.2779],[2.4,.2752],[2.45,.2725],[2.5,.2697],[2.55,.267],[2.6,.2643],[2.65,.2615],[2.7,.2588],[2.75,.2561],[2.8,.2533],[2.85,.2506],[2.9,.2479],[2.95,.2451],[3,.2424],[3.1,.2368],[3.2,.2313],[3.3,.2258],[3.4,.2205],[3.5,.2154],[3.6,.2106],[3.7,.206],[3.8,.2017],[3.9,.1975],[4,.1935],[4.2,.1861],[4.4,.1793],[4.6,.173],[4.8,.1672],[5,.1618]];
+const TABLES={G1,G7};
+function cdOf(t,m){const n=t.length;if(m<=t[0][0])return t[0][1];if(m>=t[n-1][0])return t[n-1][1];
+  let lo=0,hi=n-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(t[mid][0]<=m)lo=mid;else hi=mid}
+  const [m0,c0]=t[lo],[m1,c1]=t[hi];return c0+(c1-c0)*(m-m0)/(m1-m0)}
+function atmosphere(tc,ph,rh){const T=tc+273.15,p=ph*100,psat=610.78*exp(17.27*tc/(tc+237.3)),pv=(rh||0)/100*psat;
+  return {rho:(p-pv)/(287.058*T)+pv/(461.495*T),sos:331.3*sqrt(1+tc/273.15)}}
+function millerSg(p,atm){if(!(p.bullet_length_mm&&p.twist_mm>0&&p.caliber_mm>0))return null;
+  const w=p.bullet_weight_g/(GRAIN*1000),d=p.caliber_mm/25.4,l=p.bullet_length_mm/25.4/d,t=p.twist_mm/25.4/d;
+  let sg=30*w/(t*t*d*d*d*l*(1+l*l));sg*=Math.pow(p.muzzle_velocity/FPS/2800,1/3);return sg*RHO_STD/atm.rho}
+function defaultProfile(){return {name:"Esimerkki .308 175gr",drag_model:"G7",bc:0.243,bullet_weight_g:11.34,caliber_mm:7.82,
+  bullet_length_mm:31.2,muzzle_velocity:792,sight_height_mm:45,zero_range_m:100,twist_mm:279.4,twist_right:true,
+  zero_temp_c:15,zero_pressure_hpa:1013.25,zero_humidity_pct:0,click_unit:"mrad",click_value:0.1}}
+const DT=0.004;
+function integrate(p,atm,bore,los,wind,ranges,sh){
+  const tbl=TABLES[p.drag_model]||G7,kd=atm.rho*PI/(8*p.bc*BC_SI),isos=1/atm.sos,[wx,wz]=wind;
+  const el=los+bore,v0=p.muzzle_velocity,cl=cos(los),sl=sin(los);
+  let x=sh*sl,y=-sh*cl,z=0,vx=v0*cos(el),vy=v0*sin(el),vz=0,t=0;
+  const out=[];let idx=0,target=ranges[0];
+  const acc=(ux,uy,uz)=>{const rx=ux-wx,rz=uz-wz,vr=sqrt(rx*rx+uy*uy+rz*rz),k=kd*cdOf(tbl,vr*isos)*vr;return [-k*rx,-k*uy-G,-k*rz]};
+  let s=x*cl+y*sl;const dt=DT,h=dt/2;
+  while(idx<ranges.length&&t<15){
+    const px=x,py=y,pz=z,pvx=vx,pvy=vy,pvz=vz,pt=t,ps=s;
+    const a1=acc(vx,vy,vz),b2=[vx+a1[0]*h,vy+a1[1]*h,vz+a1[2]*h],a2=acc(...b2),
+          b3=[vx+a2[0]*h,vy+a2[1]*h,vz+a2[2]*h],a3=acc(...b3),b4=[vx+a3[0]*dt,vy+a3[1]*dt,vz+a3[2]*dt],a4=acc(...b4),d6=dt/6;
+    x+=d6*(vx+2*b2[0]+2*b3[0]+b4[0]);y+=d6*(vy+2*b2[1]+2*b3[1]+b4[1]);z+=d6*(vz+2*b2[2]+2*b3[2]+b4[2]);
+    vx+=d6*(a1[0]+2*a2[0]+2*a3[0]+a4[0]);vy+=d6*(a1[1]+2*a2[1]+2*a3[1]+a4[1]);vz+=d6*(a1[2]+2*a2[2]+2*a3[2]+a4[2]);
+    t+=dt;s=x*cl+y*sl;
+    while(idx<ranges.length&&s>=target){
+      const f=(target-ps)/(s-ps),u=1-f,h00=(1+2*f)*u*u,h10=f*u*u,h01=f*f*(3-2*f),h11=f*f*(f-1);
+      const ix=h00*px+h10*dt*pvx+h01*x+h11*dt*vx,iy=h00*py+h10*dt*pvy+h01*y+h11*dt*vy,iz=h00*pz+h10*dt*pvz+h01*z+h11*dt*vz;
+      const ivx=pvx+(vx-pvx)*f,ivy=pvy+(vy-pvy)*f,ivz=pvz+(vz-pvz)*f;
+      out.push({range:target,drop:-ix*sl+iy*cl,wind:iz,vel:sqrt(ivx*ivx+ivy*ivy+ivz*ivz),tof:pt+f*dt});
+      idx++;target=ranges[idx]}
+    if(vy<-2000)break}
+  return out}
+const zeroCache={};
+function solveZero(p,sh){const key=[p.drag_model,p.bc,p.muzzle_velocity,sh,p.zero_range_m,p.zero_temp_c,p.zero_pressure_hpa,p.zero_humidity_pct].join("|");
+  if(key in zeroCache)return zeroCache[key];
+  const atm=atmosphere(p.zero_temp_c??15,p.zero_pressure_hpa??1013.25,p.zero_humidity_pct??0),R=p.zero_range_m;
+  const err=a=>{const r=integrate(p,atm,a,0,[0,0],[R],sh)[0];return r?r.drop:-1e3};
+  let a0=(sh+0.5*G*(R/p.muzzle_velocity)**2)/R,a1=a0*1.2,e0=err(a0),e1=err(a1);
+  for(let i=0;i<8;i++){if(abs(e1)<1e-5||e1===e0)break;const a2=a1-e1*(a1-a0)/(e1-e0);a0=a1;e0=e1;a1=a2;e1=err(a2)}
+  return zeroCache[key]=a1}
+function solve(p,shot){
+  const sh=(p.sight_height_mm??45)/1000,zero=solveZero(p,sh),atm=atmosphere(shot.temp_c??15,shot.pressure_hpa??1013.25,shot.humidity_pct??0);
+  const los=(shot.angle_deg||0)*PI/180,wd=(shot.wind_dir_deg??90)*PI/180,ws=shot.wind_speed||0,wind=[-ws*cos(wd),-ws*sin(wd)];
+  let ranges=shot.ranges?shot.ranges.slice():[];const R=shot.single_range_m;
+  if(R){ranges=[];for(let k=1;k<=20;k++)ranges.push(R*k/20)}
+  let raw=integrate(p,atm,zero,los,wind,ranges,sh),apex_h=null,apex_s=null;
+  if(R){if(raw.length===20){const last=raw[19];apex_h=-1e9;apex_s=0;
+      for(const r of raw){const hh=r.drop-last.drop*(r.range/R);if(hh>apex_h){apex_h=hh;apex_s=r.range}}raw=[last]}else raw=[]}
+  const sg=millerSg(p,atm),m=(p.bullet_weight_g||10)/1000,click=p.click_value||0.1,cu=p.click_unit==="moa"?MOA:MRAD;
+  const rows=raw.map(d=>{let wm=d.wind;if(sg)wm+=(p.twist_right===false?-1:1)*1.25*(sg+1.2)*d.tof**1.83*INCH;
+    const dr=-atan(d.drop/d.range),wr=-atan(wm/d.range);
+    return {range:d.range,drop_cm:d.drop*100,drop_mrad:dr*MRAD,drop_moa:dr*MOA,drop_piiru:dr*PIIRU,drop_clicks:dr*cu/click,
+      wind_cm:wm*100,wind_mrad:wr*MRAD,wind_moa:wr*MOA,wind_clicks:wr*cu/click,vel:d.vel,mach:d.vel/atm.sos,energy_j:0.5*m*d.vel*d.vel,tof:d.tof}});
+  return {rows,sg,zero_mrad:zero*1000,apex_h,apex_s}}
+function validate(p){
+  if(p.drag_model!=="G1"&&p.drag_model!=="G7")return "Mallin oltava G1 tai G7";
+  if(!(p.bc>0.05&&p.bc<=1.5))return "BC epäkelpo";
+  if(!(p.muzzle_velocity>=100&&p.muzzle_velocity<=1500))return "Lähtönopeus epäkelpo";
+  if(!(p.zero_range_m>=10))return "Kohdistusmatka epäkelpo";
+  if(!(p.bullet_weight_g>0))return "Luodin paino puuttuu";
+  if(!(p.click_value>0))return "Naksun arvo puuttuu";
+  return null}
+// ---------- MGRS / UTM ----------
+const a=6378137,f=1/298.257223563,k0=0.9996,e=sqrt(f*(2-f)),n=f/(2-f),n2=n*n,n3=n2*n,n4=n3*n,A=a/(1+n)*(1+n2/4+n4/64);
+const al=[n/2-2*n2/3+5*n3/16+41*n4/180,13*n2/48-3*n3/5+557*n4/1440,61*n3/240-103*n4/140,49561*n4/161280];
+const be=[n/2-2*n2/3+37*n3/96-n4/360,n2/48+n3/15-437*n4/1440,17*n3/480-37*n4/840,4397*n4/161280];
+const de=[2*n-2*n2/3-2*n3+116*n4/45,7*n2/3-8*n3/5-227*n4/45,56*n3/15-136*n4/35,4279*n4/630];
+const D2R=PI/180,R2D=180/PI,{sinh,cosh,atanh}=Math;
+function zoneOf(lat,lon){let z=floor((lon+180)/6)+1;if(z>60)z=60;if(lat>=56&&lat<64&&lon>=3&&lon<12)z=32;
+  if(lat>=72&&lat<84){if(lon>=0&&lon<9)z=31;else if(lon>=9&&lon<21)z=33;else if(lon>=21&&lon<33)z=35;else if(lon>=33&&lon<42)z=37}return z}
+const BANDS="CDEFGHJKLMNPQRSTUVWXX";
+function bandOf(lat){if(lat<-80||lat>84)return null;return BANDS[floor((lat+80)/8)]}
+function llToUtm(lat,lon,zone){zone=zone||zoneOf(lat,lon);const lon0=((zone-1)*6-180+3)*D2R,phi=lat*D2R,lam=lon*D2R-lon0;
+  const t=sinh(atanh(sin(phi))-e*atanh(e*sin(phi))),xi_=atan2(t,cos(lam)),eta_=atanh(sin(lam)/sqrt(1+t*t));
+  let xi=xi_,eta=eta_,p=1,q=0;
+  for(let j=1;j<=4;j++){const c=al[j-1];xi+=c*sin(2*j*xi_)*cosh(2*j*eta_);eta+=c*cos(2*j*xi_)*sinh(2*j*eta_);
+    p+=2*j*c*cos(2*j*xi_)*cosh(2*j*eta_);q+=2*j*c*sin(2*j*xi_)*sinh(2*j*eta_)}
+  const E=500000+k0*A*eta;let N=k0*A*xi;const south=lat<0;if(south)N+=1e7;
+  const gamma=atan(t/sqrt(1+t*t)*tan(lam))+atan2(q,p);
+  const k=k0*A/a*sqrt((p*p+q*q)/(cos(lam)**2+t*t))*sqrt(1+((1-n)/(1+n)*tan(phi))**2);
+  return {E,N,zone,south,gamma,k}}
+function utmToLl(E,N,zone,south){const xi=(south?N-1e7:N)/(k0*A),eta=(E-500000)/(k0*A);let xi_=xi,eta_=eta;
+  for(let j=1;j<=4;j++){xi_-=be[j-1]*sin(2*j*xi)*cosh(2*j*eta);eta_-=be[j-1]*cos(2*j*xi)*sinh(2*j*eta)}
+  const chi=asin(sin(xi_)/cosh(eta_));let phi=chi;for(let j=1;j<=4;j++)phi+=de[j-1]*sin(2*j*chi);
+  const lon0=((zone-1)*6-180+3)*D2R,lam=atan2(sinh(eta_),cos(xi_));return [phi*R2D,(lon0+lam)*R2D]}
+const COLS=["ABCDEFGH","JKLMNPQR","STUVWXYZ"],ROWS="ABCDEFGHJKLMNPQRSTUV";
+const pad=(v,d)=>String(v).padStart(d,"0");
+function utmToMgrs(E,N,zone,lat){const band=bandOf(lat);if(!band)throw "Napa-alue ei tuettu";if(E<100000||E>=900000)throw "Piste on KP34-ruudukon ulkopuolella";
+  const set=COLS[(zone-1)%3],col=set[floor(E/1e5)-1],row=ROWS[(floor(N/1e5)+(zone%2===0?5:0))%20];
+  const e5=floor(E%1e5+1e-4)%1e5,n5=floor(N%1e5+1e-4)%1e5;return `${zone}${band} ${col}${row} ${pad(e5,5)} ${pad(n5,5)}`}
+function llToMgrs(lat,lon){const u=llToUtm(lat,lon);return utmToMgrs(u.E,u.N,u.zone,lat)}
+function parseMgrs(str){if(!str)throw "MGRS puuttuu";const s=str.toUpperCase().replace(/[^0-9A-Z]/g,"");
+  const m=/^(\d{1,2})([A-Z])([A-Z])([A-Z])(\d*)$/.exec(s);
+  if(!m){if(!/^\d/.test(s))throw "MGRS: vyöhykenumero puuttuu";if(/^\d{1,2}[A-Z]{3}/.test(s))throw `MGRS: numeroissa kirjain (${s})`;throw `MGRS: kirjaimet puuttuvat (${s})`}
+  const zone=+m[1],band=m[2],c=m[3],r=m[4],digs=m[5];
+  if(zone<1||zone>60)throw "Vyöhyke virheellinen";const bi=BANDS.indexOf(band);if(bi<0)throw "Vyöhykekirjain virheellinen";
+  if(digs.length%2||digs.length>10)throw "Numeroita oltava parillinen määrä";
+  const h=digs.length/2;let ee=5e4,nn=5e4;
+  if(h>0){const sc=10**(5-h),half=h<5?sc/2:0;ee=+digs.slice(0,h)*sc+half;nn=+digs.slice(h)*sc+half}
+  const ci=COLS[(zone-1)%3].indexOf(c);if(ci<0)throw "100 km -sarake virheellinen";
+  const ri=ROWS.indexOf(r);if(ri<0)throw "100 km -rivi virheellinen";
+  const E=(ci+1)*1e5+ee;let N=((ri-(zone%2===0?5:0))%20+20)%20*1e5+nn;
+  const blat=-80+bi*8,south=blat<0,Nmin=llToUtm(blat,(zone-1)*6-180+3,zone).N;
+  while(N<Nmin-1e5)N+=2e6;return {E,N,zone,south,band,prec:h?10**(5-h):1e5}}
+const UNITS={piiru:6000,mil:6400,aste:360};
+function gridBearing(b,unit,ref,corr,gamma){const tr=2*PI/UNITS[unit],bb=b*tr,c=(corr||0)*tr;
+  if(ref==="K")return [bb,tr];if(ref==="N")return [bb+c,tr];if(ref==="E")return [bb+c-gamma,tr];if(ref==="T")return [bb-gamma,tr];
+  throw "Viite: K, N, E tai T"}
+function project(start,bearing,unit,ref,corr,dist){const st=parseMgrs(start);
+  if(bearing==null||!(dist>0))throw "Suunta tai etäisyys puuttuu";
+  const [lat0,lon0]=utmToLl(st.E,st.N,st.zone,st.south),{gamma,k}=llToUtm(lat0,lon0,st.zone);
+  const [grid,tr]=gridBearing(bearing,unit,ref,corr,gamma),gd=dist*k,E2=st.E+gd*sin(grid);
+  let N2=(st.south?st.N-1e7:st.N)+gd*cos(grid);const s2=N2<0;if(s2)N2+=1e7;
+  const [lat2,lon2]=utmToLl(E2,N2,st.zone,s2),mg=utmToMgrs(E2,N2,st.zone,lat2),nat=zoneOf(lat2,lon2);
+  return {mgrs:mg,mgrs_natural:nat!==st.zone?llToMgrs(lat2,lon2):null,grid_bearing:((grid%(2*PI))+2*PI)%(2*PI)/tr,gamma:gamma/tr}}
+function pointUtm(mg,zone){const p=parseMgrs(mg),[lat,lon]=utmToLl(p.E,p.N,p.zone,p.south),u=llToUtm(lat,lon,zone||p.zone);
+  if(u.south)u.N-=1e7;return u}
+function intersect(mA,bA,mB,bB,unit){let PA,PB;if(String(mA).replace(/\s/g,"").toUpperCase()===String(mB).replace(/\s/g,"").toUpperCase())throw "PP A ja PP B ovat sama piste";
+  try{PA=pointUtm(mA)}catch(x){throw "PP A: "+x}try{PB=pointUtm(mB,PA.zone)}catch(x){throw "PP B: "+x}
+  if(bA==null||bB==null)throw "Suunta puuttuu";
+  const [ta]=gridBearing(bA,unit,"K",0,PA.gamma),[tb]=gridBearing(bB,unit,"K",0,PB.gamma);
+  const sa=sin(ta),ca=cos(ta),sb=sin(tb),cb=cos(tb),det=sa*cb-ca*sb;
+  if(abs(det)<0.035)throw "Suunnat lähes yhdensuuntaiset";
+  const dx=PB.E-PA.E,dy=PB.N-PA.N,t=(dx*cb-dy*sb)/det,u=(dx*ca-dy*sa)/det;
+  if(t<=0||u<=0)throw "Suunnat eivät leikkaa edessä";
+  const E=PA.E+t*sa;let N=PA.N+t*ca;const south=N<0;if(south)N+=1e7;
+  const [lat,lon]=utmToLl(E,N,PA.zone,south),nat=zoneOf(lat,lon);let ang=abs(ta-tb)%(2*PI);if(ang>PI)ang=2*PI-ang;
+  return {mgrs:utmToMgrs(E,N,PA.zone,lat),mgrs_natural:nat!==PA.zone?llToMgrs(lat,lon):null,distA:t/PA.k,distB:u/PB.k,angle_deg:ang*R2D}}
+function bearingValue(s){s=String(s||"").trim();if(!/\d/.test(s))return null;
+  const m=/^(\d+)\s*-\s*(\d+)$/.exec(s);if(m)return +m[1]*100+ +m[2];const v=parseFloat(s.replace(",","."));return isNaN(v)?null:v}
+// ---------- ETRS-TM35FIN (= UTM 35, ETRS89 ~ WGS84 < 1 m) ----------
+function mgrsToTm(mg){const p=parseMgrs(mg),[lat,lon]=utmToLl(p.E,p.N,p.zone,p.south),u=llToUtm(lat,lon,35);return {E:u.E,N:u.N,zone:p.zone}}
+function tmToMgrs(E,N){const [lat,lon]=utmToLl(E,N,35,false),u=llToUtm(lat,lon,34);return utmToMgrs(u.E,u.N,34,lat)}
+// mikä tahansa MGRS -> KP34 (vyöhyke 34)
+function to34(mg){const p=parseMgrs(mg);if(p.zone===34)return mg;const [lat,lon]=utmToLl(p.E,p.N,p.zone,p.south),u=llToUtm(lat,lon,34);return utmToMgrs(u.E,u.N,34,lat)}
+function tmTo34(E,N){const [lat,lon]=utmToLl(E,N,35,false),u=llToUtm(lat,lon,34);return [u.E,u.N]}
+function z34ToTm(E,N){const [lat,lon]=utmToLl(E,N,34,false),u=llToUtm(lat,lon,35);return [u.E,u.N]}
+// TM35-karttasuunta (rad) pisteessä E,N -> karttasuunta vyöhykkeen 'zone' ruudukossa (rad)
+function tmBearingToZone(E,N,b,zone){if(zone===35)return b;const [lat,lon]=utmToLl(E,N,35,false);return b+llToUtm(lat,lon,35).gamma-llToUtm(lat,lon,zone).gamma}
+// meridiaanikonvergenssi MGRS-pisteessä sen omassa vyöhykkeessä, rad
+function convergence(mg){const p=parseMgrs(mg),[lat,lon]=utmToLl(p.E,p.N,p.zone,p.south);return llToUtm(lat,lon,p.zone).gamma}
+const precOf=mg=>{try{return parseMgrs(mg).prec}catch(e){return 1}};
+return {to34,tmTo34,z34ToTm,precOf,solve,validate,defaultProfile,parseMgrs,project,intersect,llToMgrs,bearingValue,UNITS,mgrsToTm,tmToMgrs,tmBearingToZone,convergence};
+})();
+if(typeof module!=="undefined")module.exports=Core;
+
+</script>
+<script>
+{
+const APP="TA-laskin V1",VERSION="1.0";
+const $=id=>document.getElementById(id);
+// kenttä kiinni ennen kuin kenttien arvoja kirjoitetaan ohjelmasta tai sivu vaihtuu (avoin kenttä voi olla tyhjennettynä, ks. Ui)
+const unfocus=()=>{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();Ui.settle()};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(v,d)=>{const x=parseFloat(String(v??"").replace(",",".").replace(/\s/g,""));return isNaN(x)?d:x};
+const fi=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
+// ---------- tila ----------
+const KEY="ta-laskin-var1";let st,storeOk=true;
+function fresh(){return {profiles:[Core.defaultProfile()],cur:0,shot:{amet:"300",ws:"0",wd:"3",ang:"0",tc:"15",ph:"1013",rh:"50"},
+  card:Array.from({length:10},()=>({name:"",amet:""})),pos:{mode:"ta",unit:"piiru",own:"",brg:"",dist:"",ppA:"",brgA:"",ppB:"",brgB:"",ref:"KOK",corr:"0",ucorr:"0",kok34:"89",kyear:"2015",kann:"2.8"},
+  points:Array.from({length:20},()=>({num:"",mgrs:""})),night:false,kbd:"night",tri:{mm:"",mrad:"",dist:"",order:[]},map:{E:430000,N:7000000,z:3,key:"",det:"12",slot:"B"},area:[],notes:[]}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles&&s.profiles.length){const f=fresh();if(s.pos){const q=s.pos;if((q.kok34===undefined||q.kok34==='66')&&(q.nek===undefined||q.nek==='99')&&(q.kyear===undefined||q.kyear==='2006')&&(q.kann===undefined||q.kann==='1.8')){q.kok34='89';q.nek='123';q.kyear='2015';q.kann='2.8'}if(q.ref==='NEK'||q.ref==='E')q.ref='KOK';const r=s.pos.ref;if(r==='N')s.pos.ref='KOK';else if(r==='E')s.pos.ref='NEK';else if(r==='K'&&(s.pos.corr||'0')==='0'&&!s.pos.kok35)s.pos.ref='KOK'}if(Array.isArray(s.points))while(s.points.length<20)s.points.push({num:"",mgrs:""});return {...f,...s,shot:{...f.shot,...s.shot},pos:{...f.pos,...s.pos},tri:{...f.tri,...s.tri},map:{...f.map,...s.map}}}}catch(e){storeOk=false}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){storeOk=false}}
+// Tallennuksen ja varmuuskopion rakenteen tarkistus: puuttuvat tai väärän tyyppiset osat korvataan tyhjillä tai oletuksilla,
+// jotta viallinen tieto ei kaada sovellusta käynnistyksessä. Kelvollisen tilan arvoihin ei kosketa.
+function norm(s){const f=fresh(),str=v=>v==null?"":String(v),isO=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+  const rows=(a,n,d)=>{a=(Array.isArray(a)?a:[]).filter(isO).map(r=>{const o={};for(const k in d)o[k]=str(r[k]);return o});while(a.length<n)a.push({...d});return a};
+  s.profiles=(Array.isArray(s.profiles)?s.profiles:[]).filter(isO).slice(0,20);if(!s.profiles.length)s.profiles=f.profiles;
+  for(const p of s.profiles)p.name=str(p.name);
+  s.cur=Number.isInteger(s.cur)&&s.cur>=0&&s.cur<s.profiles.length?s.cur:0;
+  for(const g of ["shot","pos","tri","map"])if(!isO(s[g]))s[g]=f[g];
+  for(const g of ["shot","pos"])for(const k in f[g])s[g][k]=str(s[g][k]??f[g][k]);
+  for(const k of ["mm","mrad","dist"])s.tri[k]=str(s.tri[k]);
+  s.tri.order=(Array.isArray(s.tri.order)?s.tri.order:[]).filter(k=>k==="mm"||k==="mrad"||k==="dist");
+  s.card=rows(s.card,10,{name:"",amet:""}).slice(0,10);s.points=rows(s.points,20,{num:"",mgrs:""});
+  for(const k of ["E","N","z"])if(typeof s.map[k]!=="number"||!isFinite(s.map[k]))s.map[k]=f.map[k];
+  s.map.key=str(s.map.key);s.map.det=str(s.map.det??f.map.det);
+  s.area=(Array.isArray(s.area)?s.area:[]).filter(p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==="number"&&isFinite(v))).slice(0,100);   // kartan alueraja
+  s.notes=(Array.isArray(s.notes)?s.notes:[]).filter(n=>isO(n)&&typeof n.t==="number"&&Math.abs(n.t)<8.64e15).slice(-2000)   // muistiinpanot: aikaleima, sivu, teksti, laji
+    .map(n=>({t:n.t,pg:["map","pp","tj","kolmio"].includes(n.pg)?n.pg:"map",txt:str(n.txt).slice(0,2000),k:["radio","viesti","lahetti","havainto"].includes(n.k)?n.k:"radio"}));
+  s.night=!!s.night;if(!["night","always","off"].includes(s.kbd))s.kbd="night";
+  return s}
+st=norm(load());
+// ---------- navigointi ----------
+const TITLES={map:"Kartta",pp:"Paikkapisteet",tj:"Tulenjohto",kolmio:"TA-kolmio",prof:"Asetukset"};
+let page="map";
+function show(s){unfocus();page=s;for(const b of $("nav").children)b.classList.toggle("on",b.dataset.s===s);
+  for(const sec of document.querySelectorAll("section"))sec.classList.toggle("on",sec.id==="s-"+s);
+  $("ttl").firstChild.nodeValue=TITLES[s];sub();if(s==="tj")calcTj();if(s==="pp")renderPts();document.body.classList.toggle("mapon",s==="map");if(s==="map")Map2.open();Notes.open(s);window.scrollTo(0,0)}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.s)});
+function sub(){$("sub").textContent=APP}   // otsikon alla sovelluksen nimi (pääsovelluksessa profiilin nimi)
+// ---------- TJ ----------
+const PO=["own","brg","dist","ppA","brgA","ppB","brgB"];
+for(const k of PO){$(k).value=st.pos[k];$(k).addEventListener("input",()=>{st.pos[k]=$(k).value;save();calcTj()})}
+function setSeg(id,attr,val){for(const b of $(id).children)b.classList.toggle("on",b.dataset[attr]===val)}
+$("tjMode").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.pos.mode=b.dataset.m;save();tjUi();calcTj()};
+$("unitSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.pos.unit=b.dataset.u;save();tjUi();calcTj()};
+const UN={piiru:"piirua",mil:"MILS"};
+const pid=v=>String(v??"").toUpperCase().replace(/\s/g,"");const PID_RE=/^[A-Z0-9ÅÄÖ-]{1,6}$/;
+function decYear(){const d=new Date(),y=d.getFullYear();return y+(d-new Date(y,0,1))/31557600000}
+function kokNow(w){const P=st.pos,a=num(P.kann,0)*(decYear()-num(P.kyear,2006));return (w==="34"?num(P.kok34,0):num(P.nek,0))+a}
+const Z=mg=>{try{return Core.to34(mg)}catch(e){return mg}};
+function taCorr(){const P=st.pos,f=Core.UNITS[P.unit]/6000,u=num(P.ucorr,0);
+  if(P.ref==="KOK")return {ref:"N",c:kokNow("34")*f+u,label:"Kok 34"};
+    return {ref:P.ref,c:0,label:P.ref==="T"?"napapohjoinen":"kartta"}}
+const sgn=(x,d)=>(x>=0?"+":"−")+fi(Math.abs(x),d);
+function kokInfo(){const Y=Math.floor(decYear()),m=6400/6000;
+  $("kokInfo").textContent=`Vuonna ${Y}: Kok 34 ${sgn(kokNow("34"),0)} piirua (${sgn(kokNow("34")*m,0)} mil)`}
+function tjUi(){setSeg("tjMode","m",st.pos.mode);setSeg("unitSeg","u",st.pos.unit);$("tjTa").hidden=st.pos.mode!=="ta";$("tjPp").hidden=st.pos.mode!=="pp";
+  const T=taCorr();$("refNote").textContent=`Korjaus: ${T.label}${T.ref==="N"||T.ref==="E"?` ${sgn(T.c,0)} ${UN[st.pos.unit]}${num(st.pos.ucorr,0)?" (sis. oman korj.)":""}`:""} – asetukset PP-sivulla.`;if($("kokInfo"))kokInfo()}
+function findPt(n){const p=st.points.find(p=>pid(p.num)===n&&p.mgrs.trim());return p?p.mgrs:null}
+let lastMgrs="";
+function brg(v,name){const b=Core.bearingValue(v);if(b==null)throw `${name} puuttuu`;const f=Core.UNITS[st.pos.unit];if(b<0||b>=f)throw `${name}: sallittu 0–${f-1} (${UN[st.pos.unit]})`;return b}
+function precNote(list){const w=list.map(([n,mg])=>[n,Core.precOf(mg)]).filter(([,p])=>p>1);return w.length?" · Huom. tarkkuus: "+w.map(([n,p])=>`${n} ${p>=1000?p/1000+" km":p+" m"}`).join(", "):""}
+function calcTj(){const P=st.pos,m=$("msgTj"),out=(mg,f)=>{$("tjRes").textContent=mg;lastMgrs=mg==="–"?"":mg;$("tjFacts").innerHTML=f.map(([k,v])=>`<div${k==="Vyöh."?' class="w"':""}><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")};
+  try{let r;
+    if(P.mode==="pp"){const a=pid(P.ppA),b=pid(P.ppB);if(!a||!b)throw "Anna PP-tunnukset";
+      const ma=findPt(a),mb=findPt(b);if(!ma)throw `PP ${a} puuttuu`;if(!mb)throw `PP ${b} puuttuu`;
+      if(a===b)throw "PP A ja PP B ovat sama piste";r=Core.intersect(Z(ma),brg(P.brgA,"Suunta A"),Z(mb),brg(P.brgB,"Suunta B"),P.unit);
+      out(r.mgrs,[[`PP${a}`,`${Math.round(r.distA)} m`],[`PP${b}`,`${Math.round(r.distB)} m`],["Leikkauskulma",`${Math.round(r.angle_deg)}°`]]);
+      const weak=r.angle_deg<30||r.angle_deg>150,pn=precNote([["PP "+a,ma],["PP "+b,mb]]);m.textContent=(weak?"HEIKKO leikkauskulma – pieni suuntavirhe siirtää kohdetta paljon":"OK (leikkaus)")+pn;m.className="msg"+(weak?" err":"")}
+    else{if(!P.own.trim())throw "Anna oma sijainti";const T=taCorr();
+      {const d=num(P.dist,NaN);if(!(d>0))throw "Etäisyys puuttuu tai ei ole positiivinen";r=Core.project(Z(P.own),brg(P.brg,"Suunta"),P.unit,T.ref,T.c,d)}
+      out(r.mgrs,[["Karttasuunta",`${fi(r.grid_bearing,0)} ${UN[P.unit]}`],["Korjaus",`${T.label}${T.ref==="N"||T.ref==="E"?" "+sgn(T.c,0):""}`]]);
+      m.textContent="OK"+precNote([["oma sijainti",P.own]]);m.className="msg"}
+  }catch(e){out("–",[]);m.textContent=String(e);m.className="msg err"}}
+$("bCopy").onclick=async()=>{if(!lastMgrs)return;try{await navigator.clipboard.writeText(lastMgrs);$("msgTj").textContent="Kopioitu: "+lastMgrs}catch(e){$("msgTj").textContent="Kopiointi ei onnistunut"}};
+// ---------- PP ----------
+const PPS=["ref","ucorr","kok34","kyear","kann"];for(const k of PPS){$(k).value=st.pos[k];$(k).addEventListener("input",()=>{st.pos[k]=$(k).value;save();tjUi();calcTj()})}
+function renderPts(){$("ppList").innerHTML=st.points.map((p,i)=>`<div class="pp"><input data-i="${i}" data-f="num" data-fresh autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6" placeholder="tunnus" aria-label="PP-tunnus, rivi ${i+1}" value="${esc(p.num)}"><input data-i="${i}" data-f="mgrs" class="mono" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="MGRS" aria-label="MGRS, rivi ${i+1}" value="${esc(p.mgrs)}"></div>`).join("");checkPts()}
+function checkPts(){const used={},errs=[];document.querySelectorAll("#ppList input").forEach(el=>el.classList.remove("bad"));
+  st.points.forEach((p,i)=>{if(!p.mgrs.trim())return;const n=pid(p.num),row=document.querySelectorAll("#ppList .pp")[i];
+    try{Core.parseMgrs(p.mgrs)}catch(e){errs.push(`Rivi ${i+1}: ${e}`);row&&row.children[1].classList.add("bad")}
+    if(!PID_RE.test(n)){errs.push(`Rivi ${i+1}: tunnus puuttuu tai virheellinen (1–6 merkkiä, A–Ö ja 0–9)`);row&&row.children[0].classList.add("bad")}
+    else if(used[n]){errs.push(`PP ${n} kahdesti`);row&&row.children[0].classList.add("bad")}used[n]=1});
+  $("msgPp").textContent=errs[0]||"Pisteet tallennettu";$("msgPp").className="msg"+(errs.length?" err":"")}
+$("ppList").addEventListener("change",e=>{if(e.target.dataset.f==="mgrs"&&e.target.value.trim()){const v=Z(e.target.value);if(v!==e.target.value){e.target.value=v;st.points[e.target.dataset.i].mgrs=v;save();checkPts();$("msgPp").textContent="Muunnettu KP34:ään: "+v}}
+  if(e.target.dataset.f==="num"){const v=pid(e.target.value);e.target.value=v;st.points[e.target.dataset.i].num=v;save();checkPts()}});
+$("own").addEventListener("change",()=>{if(!st.pos.own.trim())return;const v=Z(st.pos.own);if(v!==st.pos.own){st.pos.own=v;$("own").value=v;save();calcTj()}});
+for(const k of ["ppA","ppB"])$(k).addEventListener("change",()=>{const v=pid($(k).value);$(k).value=v;st.pos[k]=v;save();calcTj()});
+$("ppList").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;st.points[i][e.target.dataset.f]=e.target.value;save();checkPts()});
+// ---------- yötila ----------
+function applyNight(){unfocus();
+  document.body.classList.toggle("night",!!st.night);document.querySelector('meta[name=theme-color]').content=st.night?"#000000":"#14190f";
+  $("bNight").setAttribute("aria-pressed",!!st.night);Ui.sync();if(page==="map")Map2.render()}
+$("bNight").onclick=()=>{st.night=!st.night;save();applyNight()};
+// ---------- lukitus ----------
+const lock=$("lock"),ring=$("ring"),C=326.7;let hold=null,darkT=null,raf=null;
+function dimLater(){clearTimeout(darkT);darkT=setTimeout(()=>lock.classList.add("dark"),3000)}
+$("bLock").onclick=()=>{if(document.activeElement)document.activeElement.blur();lock.classList.add("on");lock.classList.remove("dark");$("lkTxt").textContent="LUKITTU – pidä sormea 3 s";ring.style.strokeDashoffset=C;dimLater()};
+function tick(){if(hold==null)return;const p=Math.min(1,(performance.now()-hold)/3000);ring.style.strokeDashoffset=C*(1-p);
+  $("lkTxt").textContent=p<1?`Pidä… ${Math.ceil(3-p*3)} s`:"";if(p>=1){hold=null;lock.classList.remove("on");return}raf=requestAnimationFrame(tick)}
+lock.addEventListener("pointerdown",e=>{e.preventDefault();clearTimeout(darkT);lock.classList.remove("dark");hold=performance.now();tick()});
+const rel=()=>{if(hold==null)return;hold=null;cancelAnimationFrame(raf);ring.style.strokeDashoffset=C;$("lkTxt").textContent="LUKITTU – pidä sormea 3 s";dimLater()};
+lock.addEventListener("pointerup",rel);lock.addEventListener("pointercancel",rel);lock.addEventListener("contextmenu",e=>e.preventDefault());
+// ---------- varmuuskopio ja nollaus ----------
+$("bExp").onclick=async()=>{const c=JSON.parse(JSON.stringify(st));if(c.map)c.map.key="";const t=JSON.stringify(c);$("bk").value=t;try{await navigator.clipboard.writeText(t);$("msgP").textContent="Tiedot kopioitu leikepöydälle"}catch(e){$("msgP").textContent="Kopioi teksti kentästä"}$("msgP").className="msg"};
+// Palautus korvaa kaiken, joten se vahvistetaan toisella painalluksella (kuten profiilin poisto). Teksti tarkistetaan jo ensimmäisellä.
+{const b=$("bImp"),m=$("msgP"),say=(t,err)=>{m.textContent=t;m.className="msg"+(err?" err":"")};let arm=0,txt="",tm=0;
+ const idle=()=>{clearTimeout(tm);arm=0;b.textContent="Palauta"};
+ b.onclick=()=>{const t=$("bk").value;let s;
+   try{s=JSON.parse(t);if(!s||typeof s!=="object"||!Array.isArray(s.profiles)||!s.profiles.length)throw 0}catch(e){idle();say("Teksti ei ole kelvollinen varmuuskopio",1);return}
+   if(!arm||t!==txt||Date.now()-arm>6000){idle();arm=Date.now();txt=t;b.textContent="Vahvista";tm=setTimeout(idle,6000);
+     const np=(Array.isArray(s.points)?s.points:[]).filter(p=>p&&String(p.mgrs??"").trim()).length;
+     say(`Palautus korvaa nykyiset tiedot. Varmuuskopiossa ${np} paikkapistettä ja ${(Array.isArray(s.notes)?s.notes:[]).length} muistiinpanoa – vahvista painamalla uudelleen.`,1);return}
+   idle();const key=st.map.key;
+   try{localStorage.setItem(KEY,JSON.stringify(s));st=norm(load());if(!st.map.key.trim())st.map.key=key;save();init();say("Tiedot palautettu")}
+   catch(e){say("Palautus ei onnistunut: selain ei salli tallennusta",1)}}}
+{const b=$("bReset"),bar=b.querySelector("i"),lbl=b.querySelector("span");let t0=null,rf=null;
+ const step=()=>{if(t0==null)return;const p=Math.min(1,(performance.now()-t0)/10000);bar.style.width=p*100+"%";lbl.textContent=p<1?`Pidä… ${Math.ceil(10-p*10)} s`:"";
+   if(p>=1){t0=null;try{localStorage.removeItem(KEY)}catch(e){}try{caches.delete("ta-tiles-1")}catch(e){}st=fresh();save();init();show("prof");$("msgP").textContent="NOLLATTU – kaikki tiedot poistettu";$("msgP").className="msg err";bar.style.width=0;lbl.textContent="Pidä 10 s: tehdasnollaus";return}rf=requestAnimationFrame(step)};
+ b.addEventListener("pointerdown",e=>{e.preventDefault();t0=performance.now();step()});
+ const stop=()=>{t0=null;cancelAnimationFrame(rf);bar.style.width=0;lbl.textContent="Pidä 10 s: tehdasnollaus"};
+ b.addEventListener("pointerup",stop);b.addEventListener("pointerleave",stop);b.addEventListener("pointercancel",stop);b.addEventListener("contextmenu",e=>e.preventDefault())}
+// ---------- TA-KOLMIO ----------
+{const PRE=[["Neuvostoaikaiset ajoneuvot",[
+  ["T-55",2400,3270,6450],["T-62",2400,3300,6630],["T-72",2190,3590,6910],["BMP-1",2070,2940,6740],["BMP-2",2450,3150,6735],
+  ["BTR-70",2320,2800,7540],["BTR-80",2410,2950,7550],["BRDM-2",2310,2370,5750],["MT-LB",1860,null,null],["2S1 Gvozdika",2730,2850,7260],
+  ["ZSU-23-4 Shilka",2576,3125,6535],["GAZ-66",2520,2322,5805],["UAZ-469",2050,1785,4025]]],
+ ["Liikennemerkit (Suomi)",[["Varoitusmerkki, kolmion sivu (normaali)",900],["Varoitusmerkki, kolmion sivu (pieni)",600],["Varoitusmerkki, kolmion sivu (suuri)",1350],
+  ["Pyöreä kielto-/määräysmerkki, halkaisija (normaali)",640],["Pyöreä merkki, halkaisija (pieni)",400],["Pyöreä merkki, halkaisija (suuri)",900],
+  ["Väistämisvelvollisuus, kolmion sivu (normaali)",900],["Liikennemerkkipylvään tehostamismerkki, korkeus",900]]],
+ ["Tieliikenne (Suomi)",[["Ajoneuvon suurin leveys (kuorma-/linja-auto)",2550],["Ajoneuvon suurin korkeus",4400],["Kuorma-auton suurin pituus",13000],["Puoliperävaunuyhdistelmä, pituus enint.",23000],["Täysperävaunu-/moduuliyhdistelmä, pituus enint.",34500],
+   ["Rekisterikilpi, matala EU, leveys",442],["Rekisterikilpi, pitkä, leveys",397],["Rekisterikilpi, lyhyt, leveys",338],["Rekisterikilpi, korkeus",118],
+   ["Keskiviiva >50 km/h, viiva",3000],["Keskiviiva >50 km/h, viiva + väli",12000],["Keskiviiva ≤50 km/h, viiva",1000],["Keskiviiva ≤50 km/h, viiva + väli",4000],["Liikennemerkin alareuna, maantie",2500]]],
+ ["Rakennukset ja rakenteet",[["Ovi karmeineen, korkeus",2090],["Ovi 9x21 karmeineen, leveys",890],["Ovi 10x21 karmeineen, leveys",990],
+   ["Kontti 20 ft, pituus",6058],["Kontti, leveys",2438],["Kontti 20/40 ft, korkeus",2591],["Kontti 40 ft, pituus",12192],["Kontti 40 ft High Cube, korkeus",2896]]],
+ ["Urheilupaikat",[["Jalkapallomaali, leveys",7320],["Jalkapallomaali, korkeus",2440],["Bandymaali, leveys",3500],["Bandymaali, korkeus",2100]]],
+ ["Vesillä (keskimääräiset mitat)",[["Soutuvene, pituus (keskim.)",4600],["Soutuvene, leveys (keskim.)",1550],["Vesiskootteri, pituus (keskim.)",3400],["Vesiskootteri, leveys (keskim.)",1250]]],
+ ["Maaseutu (likiarvo)",[["Pyöröpaali, halkaisija (1200–1500, likiarvo)",1350],["Pyöröpaali, leveys (likiarvo)",1200]]],
+ ["Muut (likimääräiset)",[["Aikuinen ihminen, pituus",1750],["Ihminen, hartioiden leveys",450],["Henkilöauto, korkeus",1500],["Henkilöauto, leveys",1800],["Ovi, korkeus",2000]]]];
+ let o='<option value="">– valitse –</option>';
+ for(const [g,list] of PRE){o+=`<optgroup label="${esc(g)}">`;for(const it of list){
+   if(it.length===2)o+=`<option value="${it[1]}">${esc(it[0])} – ${it[1]} mm</option>`;
+   else{const [n,h,w,l]=it;if(h)o+=`<option value="${h}">${esc(n)} korkeus – ${h} mm</option>`;if(w)o+=`<option value="${w}">${esc(n)} leveys – ${w} mm</option>`;if(l)o+=`<option value="${l}">${esc(n)} pituus (runko) – ${l} mm</option>`}}o+="</optgroup>"}
+ $("kPre").innerHTML=o;
+ const F={mm:"kMm",mrad:"kMrad",dist:"kDist"},BOX={mm:"fMm",mrad:"fMrad",dist:"fDist"},T=()=>st.tri;
+ const fmt=(v,d)=>String(+v.toFixed(d)).replace(".",",");
+ function solve(){const t=T(),ord=t.order.filter(k=>num(t[k],NaN)>0).slice(-2);let calc=null;
+   for(const k in BOX)$(BOX[k]).classList.remove("calc");$("msgKo").textContent="";$("msgKo").className="msg";
+   if(ord.length===2){calc=["mm","mrad","dist"].find(k=>!ord.includes(k));const mm=num(t.mm,0),mr=num(t.mrad,0),d=num(t.dist,0);
+     let v;if(calc==="dist")v=fmt(mm/mr,0);else if(calc==="mrad")v=fmt(mm/d,2);else v=fmt(mr*d,0);
+     t[calc]=v;$(F[calc]).value=v;$(BOX[calc]).classList.add("calc")}
+   save()}
+ for(const k in F){$(F[k]).value=T()[k];$(F[k]).addEventListener("input",()=>{const t=T();t[k]=$(F[k]).value;t.order=t.order.filter(x=>x!==k);t.order.push(k);solve()})}
+ $("kPre").onchange=()=>{const v=$("kPre").value;if(!v)return;const t=T();t.mm=v;$("kMm").value=v;t.order=t.order.filter(x=>x!=="mm");t.order.push("mm");solve()};
+ $("kClr").onclick=()=>{unfocus();const t=T();t.mm=t.mrad=t.dist="";t.order=[];for(const k in F)$(F[k]).value="";$("kPre").value="";solve()};
+ window.triInit=()=>{for(const k in F)$(F[k]).value=T()[k];solve()};solve()}
+// ---------- KARTTA (MML maastokartta, ETRS-TM35FIN) ----------
+const Map2=(()=>{
+const X0=-548576,Y0=8388608,TS=256,R0=8192,HOST="https://avoin-karttakuva.maanmittauslaitos.fi",TC="ta-tiles-1";
+const wrap=$("mapWrap"),tl=$("tiles"),ov=$("ov"),info=$("mInfo");const imgs=new Map();let W=0,H=0,mode="pan",msg="",live=null,dlStop=false;
+const mv=()=>st.map;const res=()=>R0/2**mv().z;
+const path=(L,r,c)=>`/avoin/wmts/1.0.0/maastokartta/default/ETRS-TM35FIN/${L}/${r}/${c}.png`;
+const url=(L,r,c)=>HOST+path(L,r,c)+"?api-key="+encodeURIComponent(mv().key.trim());
+const toS=(E,N)=>[W/2+(E-mv().E)/res(),H/2-(N-mv().N)/res()];
+const toW=(x,y)=>[mv().E+(x-W/2)*res(),mv().N-(y-H/2)*res()];
+const UNF=()=>Core.UNITS[st.pos.unit];
+function fmtB(v){const f=UNF();let r=Math.round(v)%f;if(r<0)r+=f;return String(Math.floor(r/100)).padStart(2,"0")+"-"+String(r%100).padStart(2,"0")}
+function size(){const t=wrap.getBoundingClientRect().top,b=$("nav").getBoundingClientRect().top;wrap.style.height=Math.max(260,b-t)+"px";W=wrap.clientWidth;H=wrap.clientHeight}
+function tm(mg){try{return Core.mgrsToTm(mg)}catch(e){return null}}
+function pts(){return st.points.map((p,i)=>({i,num:pid(p.num),t:p.mgrs.trim()?tm(p.mgrs):null})).filter(p=>p.t&&p.num)}
+function geom(){const P=st.pos,g={rays:[],target:null,own:P.own.trim()?tm(P.own):null};
+  try{if(P.mode==="pp"){const a=pid(P.ppA),b=pid(P.ppB),ps=pts(),A=ps.find(p=>p.num===a),B=ps.find(p=>p.num===b);
+      const ba=Core.bearingValue(P.brgA),bb=Core.bearingValue(P.brgB);let T=null;
+      if(A&&B&&ba!=null&&bb!=null){try{T=tm(Core.intersect(Z(st.points[A.i].mgrs),ba,Z(st.points[B.i].mgrs),bb,P.unit).mgrs)}catch(e){}}
+      const za=34;
+      for(const [X,bv] of [[A,ba],[B,bb]]){if(!X||bv==null)continue;
+        const z=za||X.t.zone,d=Core.tmBearingToZone(X.t.E,X.t.N,0,z),br=bv*2*Math.PI/UNF()-d,L=T?Math.hypot(T.E-X.t.E,T.N-X.t.N)*1.15:8000;
+        g.rays.push([X.t.E,X.t.N,X.t.E+L*Math.sin(br),X.t.N+L*Math.cos(br)])}
+      g.target=T}
+    else if(g.own){const T=taCorr();
+      const r=Core.project(Z(P.own),Core.bearingValue(P.brg),P.unit,T.ref,T.c,num(P.dist,0));g.target=tm(r.mgrs);g.rays.push([g.own.E,g.own.N,g.target.E,g.target.N])}}catch(e){}
+  return g}
+function render(){if(!W)return;const z=mv().z,L=Math.max(0,Math.min(15,Math.round(z))),tM=TS*R0/2**L,r=res();
+  const key=mv().key.trim(),need=new Set();
+  if(key){const [e0,n1]=toW(0,0),[e1,n0]=toW(W,H),c0=Math.max(0,Math.floor((e0-X0)/tM)),c1=Math.floor((e1-X0)/tM),r0=Math.max(0,Math.floor((Y0-n1)/tM)),r1=Math.floor((Y0-n0)/tM);
+    for(let rr=r0;rr<=r1;rr++)for(let c=c0;c<=c1;c++){const k=L+"/"+rr+"/"+c;need.add(k);let im=imgs.get(k);
+      if(!im){im=new Image();im.alt="";im.onerror=()=>{im.style.visibility="hidden";im.bad=1;req()};im.src=url(L,rr,c);tl.appendChild(im);imgs.set(k,im)}
+      const [x,y]=toS(X0+c*tM,Y0-rr*tM),sz=tM/r;im.style.left=x+"px";im.style.top=y+"px";im.style.width=im.style.height=(sz+.6)+"px"}}
+  for(const [k,im] of imgs)if(!need.has(k)){im.remove();imgs.delete(k)}
+  // päällys
+  const g=geom(),A=getComputedStyle(document.body).getPropertyValue("--acc").trim(),HOT=getComputedStyle(document.body).getPropertyValue("--hot").trim();let o="";
+  const NI=document.body.classList.contains("night"),BG=NI?"#000":"#14190f",OWN=NI?HOT:"#7fd1ff"; // yötilassa ei vaaleansinistä eikä oliivia
+  // alueraja: näkyy kaikissa tiloissa; kulmapisteiden kahvat piirretään lopuksi ja vain Alue-tilassa. Yötilassa punainen, muuten valkoinen mustalla pohjaviivalla.
+  const AR=st.area.map(([E,N])=>toS(E,N)),AC=NI?HOT:"#fff";
+  if(AR.length>1){const d=AR.map(([x,y])=>x.toFixed(1)+","+y.toFixed(1)).join(" "),tag=AR.length>2?"polygon":"polyline";
+    o+=`<${tag} points="${d}" fill="${AR.length>2?(NI?"rgba(255,59,47,.1)":"rgba(255,255,255,.1)"):"none"}" stroke="#000" stroke-width="5" stroke-opacity=".55" stroke-linejoin="round"/><${tag} points="${d}" fill="none" stroke="${AC}" stroke-width="2.5" stroke-dasharray="10 6" stroke-linejoin="round"/>`}
+  // KP34-ruudukko
+  try{const c=[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Core.tmTo34(...toW(x,y))),e0=Math.min(...c.map(v=>v[0])),e1=Math.max(...c.map(v=>v[0])),n0=Math.min(...c.map(v=>v[1])),n1=Math.max(...c.map(v=>v[1]));
+    const st_=[1000,10000,100000].find(v=>v/r>=45)||100000,GC=document.body.classList.contains("night")?HOT:"#9b2d6a",lab=v=>String(Math.round(v/1000)%100).padStart(2,"0");
+    if((e1-e0)/st_<80&&(n1-n0)/st_<80){
+      for(let e=Math.ceil(e0/st_)*st_;e<=e1;e+=st_){const [x1,y1]=toS(...Core.z34ToTm(e,n0)),[x2,y2]=toS(...Core.z34ToTm(e,n1));
+        o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${GC}" stroke-width="1" opacity=".75"/>`;
+        const t=(64-y1)/(y2-y1),lx=x1+(x2-x1)*t;if(lx>4&&lx<W-24)o+=`<text x="${lx+3}" y="62" font-size="11" font-weight="700" fill="${GC}" font-family="-apple-system,sans-serif">${lab(e)}</text>`}
+      for(let n=Math.ceil(n0/st_)*st_;n<=n1;n+=st_){const [x1,y1]=toS(...Core.z34ToTm(e0,n)),[x2,y2]=toS(...Core.z34ToTm(e1,n));
+        o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${GC}" stroke-width="1" opacity=".75"/>`;
+        const t=(6-x1)/(x2-x1),ly=y1+(y2-y1)*t;if(ly>76&&ly<H-70)o+=`<text x="6" y="${ly-2}" font-size="11" font-weight="700" fill="${GC}" font-family="-apple-system,sans-serif">${lab(n)}</text>`}}}catch(e){}
+  for(const [a,b,c,d] of g.rays){const [x1,y1]=toS(a,b),[x2,y2]=toS(c,d);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="5" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${HOT}" stroke-width="2.5"/>`}
+  if(live){const [x1,y1]=toS(live.E0,live.N0),[x2,y2]=toS(live.E1,live.N1);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="6" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${A}" stroke-width="3" stroke-dasharray="8 5"/>`}
+  // keskipiste: pieni kiinteä piste kartan keskellä näyttää paikan, jonka koordinaatti lukee vasemman alakulman tekstissä.
+  // Ei käytä GPS:ää eikä verkkoa. Piirretään ennen merkkejä, jotta PP:n numero tai kulmapisteen kahva ei peity sen alle.
+  // Musta piste, vaalea kehä (yötilassa punainen) ja ohut musta reuna: erottuu sekä vaalealta että tummalta pohjalta eikä sekoitu kartan omiin merkkeihin.
+  o+=`<circle class="ctr" cx="${W/2}" cy="${H/2}" r="5.75" fill="${NI?HOT:"#fff"}" stroke="#000"/><circle class="ctr" cx="${W/2}" cy="${H/2}" r="3" fill="#000"/>`;
+  for(const p of pts()){const [x,y]=toS(p.t.E,p.t.N);{const L=p.num.length,rr=L<=2?13:L<=3?16:20,fs=L<=3?13:11;o+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${BG}" stroke="${A}" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${A}" font-family="-apple-system,sans-serif">${esc(p.num)}</text>`}}
+  if(g.own){const [x,y]=toS(g.own.E,g.own.N);o+=`<path d="M${x} ${y-15}L${x+13} ${y+10}L${x-13} ${y+10}Z" fill="${BG}" stroke="${OWN}" stroke-width="2.5"/>`}
+  if(g.target){const [x,y]=toS(g.target.E,g.target.N);o+=`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${HOT}" stroke-width="3"/><path d="M${x-18} ${y}H${x+18}M${x} ${y-18}V${y+18}" stroke="${HOT}" stroke-width="2.5"/>`}
+  if(mode==="area")AR.forEach(([x,y],i)=>{const s=i===selV;   // kulmapisteiden kahvat numeroituina, valittu täytettynä
+    o+=`<circle cx="${x}" cy="${y}" r="${s?12:10}" fill="${s?AC:BG}" stroke="${s?BG:AC}" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${s?BG:AC}" font-family="-apple-system,sans-serif">${i+1}</text>`});
+  ov.innerHTML=o;
+  // mittakaava
+  const nice=[10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000];let m=nice.find(v=>v/r>=70)||100000;let cm="";try{cm=Core.tmToMgrs(mv().E,mv().N)+" · "}catch(e){}$("scale").textContent="KP34 "+cm+(m>=1000?m/1000+" km":m+" m")+" ≈ "+Math.round(m/r)+" px";
+  showInfo(g)}
+function safeM(t){try{return Core.tmToMgrs(t.E,t.N)}catch(e){return String(e)}}
+function showInfo(g){const P=st.pos;let t=msg?esc(msg)+"<br>":"";
+  if(!mv().key.trim())t="Syötä MML API-avain asetuksiin (⚙), niin kartta näkyy.";
+  else if(P.mode==="pp"&&P.ppA&&P.brgA)t+=`PP${esc(P.ppA)} ${esc(P.brgA)}${P.ppB&&P.brgB?` · PP${esc(P.ppB)} ${esc(P.brgB)}`:""}${g.target?` → <b>${esc(safeM(g.target))}</b>`:""}`;
+  else if(P.mode==="ta"&&g.target)t+=`Oma → ${esc(P.brg)} · ${esc(P.dist)} m → <b>${esc(safeM(g.target))}</b>`;
+  else if(!msg)t=mode==="add"?"Napauta karttaa lisätäksesi PP:n. Vedä pistettä siirtääksesi.":mode==="meas"?"Vedä paikkapisteestä tai omasta sijainnista kohteeseen.":"";
+  if(mode==="area")t=(msg?esc(msg)+"<br>":"")+areaInfo()+(mv().key.trim()?"":"<br>Syötä MML API-avain asetuksiin (⚙), niin kartta näkyy.");   // Alue-tilassa tietoruutu kertoo alueesta
+  // jos yksikään näkyvän alueen karttaruutu ei latautunut, kerrotaan syy tyhjän kartan sijaan
+  if(mv().key.trim()&&imgs.size&&[...imgs.values()].every(im=>im.bad))t+=(t?"<br>":"")+"Karttaruutuja ei saatu ladattua. Tarkista API-avain ja verkko – ilman verkkoa näkyvät vain etukäteen tallennetut alueet.";
+  info.innerHTML=t}
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
+function zoomAt(x,y,nz){nz=Math.max(1,Math.min(16,nz));const [E,N]=toW(x,y);mv().z=nz;const [E2,N2]=toW(x,y);mv().E+=E-E2;mv().N+=N-N2;req()}
+function hit(x,y){let best=null,bd=30;for(const p of pts()){const [px,py]=toS(p.t.E,p.t.N),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best={kind:"pp",p}}}
+  const o=st.pos.own.trim()?tm(st.pos.own):null;if(o){const [px,py]=toS(o.E,o.N),d=Math.hypot(px-x,py-y);if(d<bd)best={kind:"own",t:o}}return best}
+const P=new Map();let G=null;
+// --- alueraja: yksi monikulmio, kulmapisteet ETRS-TM35FIN-koordinaatteina [E,N] taulukossa st.area (tallentuu ja tulee varmuuskopioon) ---
+// Alue-tilassa napautus lisää kulmapisteen (reunaviivan kohdalle napautettaessa sen väliin, muuten viimeiseksi), pisteen vetäminen
+// siirtää sitä ja pisteen napautus valitsee sen (Poista piste). Kartan siirto ja zoomaus toimivat kuten muissakin tiloissa.
+let selV=-1;
+const wr=(x,y)=>toW(x,y).map(v=>Math.round(v*10)/10);
+function hitV(x,y){let best=-1,bd=28;st.area.forEach(([E,N],i)=>{const [px,py]=toS(E,N),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=i}});return best}
+function addV(x,y){const a=st.area,n=a.length;if(n>=100){msg="Alueessa on jo 100 kulmapistettä";req();return}
+  let at=n,bd=18;
+  for(let i=0;i<(n>2?n:n-1);i++){const [x1,y1]=toS(...a[i]),[x2,y2]=toS(...a[(i+1)%n]),dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy,
+      t=L?Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/L)):0,d=Math.hypot(x-(x1+t*dx),y-(y1+t*dy));if(d<bd){bd=d;at=i+1}}
+  a.splice(at,0,wr(x,y));selV=at;save();req()}
+function areaInfo(){const a=st.area,n=a.length;if(!n)return "Napauta karttaa lisätäksesi alueen kulmapisteet.";
+  let s=0,p=0;const [e0,n0]=a[0];                       // pinta-ala kengännauhakaavalla (origo ensimmäisessä pisteessä), piiri reunojen summana
+  for(let i=0;i<n;i++){const [e1,n1]=a[i],[e2,n2]=a[(i+1)%n];s+=(e1-e0)*(n2-n0)-(e2-e0)*(n1-n0);if(n>2||i<n-1)p+=Math.hypot(e2-e1,n2-n1)}
+  s=Math.abs(s)/2;const len=p<1000?Math.round(p)+" m":fi(p/1000,2)+" km",ala=s<1e4?Math.round(s)+" m²":s<1e6?fi(s/1e4,s<1e5?2:1)+" ha":fi(s/1e6,2)+" km²";
+  let t=n===1?"1 kulmapiste – napauta lisää.":n===2?`2 kulmapistettä · väli ${len} – napauta lisää.`:`Alue: ${n} kulmapistettä · <b>${ala}</b> · piiri ${len}`;
+  if(selV>=0&&selV<n)t+=`<br>Piste ${selV+1}: <b>${esc(safeM({E:a[selV][0],N:a[selV][1]}))}</b>`;
+  else if(n>2)t+="<br>Vedä pistettä siirtääksesi. Napauta reunaviivaa lisätäksesi pisteen väliin.";
+  return t}
+const xy=e=>{const r=wrap.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mb"))return;wrap.setPointerCapture(e.pointerId);const [x,y]=xy(e);P.set(e.pointerId,[x,y]);
+  if(P.size===2){live=null;const [a,b]=[...P.values()];G={t:"pinch",d0:Math.hypot(a[0]-b[0],a[1]-b[1]),z0:mv().z};req();return}
+  if(P.size>2)return;msg="";const h=hit(x,y);
+  if(mode==="meas"&&h){const t=h.kind==="pp"?h.p.t:h.t;G={t:"meas",h};live={E0:t.E,N0:t.N,E1:t.E,N1:t.N};req();return}
+  if(mode==="add"&&h&&h.kind==="pp"){G={t:"drag",h};return}
+  if(mode==="area"){const i=hitV(x,y);if(i>=0){G={t:"vdrag",i,x0:x,y0:y,mv:false};return}}
+  G={t:"pan",x,y,x0:x,y0:y}});
+wrap.addEventListener("pointermove",e=>{if(!P.has(e.pointerId)||!G)return;const [x,y]=xy(e);P.set(e.pointerId,[x,y]);
+  if(G.t==="pinch"&&P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,G.z0+Math.log2(d/G.d0));return}
+  if(G.t==="vdrag"){if(!G.mv&&Math.hypot(x-G.x0,y-G.y0)<6)return;G.mv=true;selV=G.i;st.area[G.i]=wr(x,y);req();return}   // kulmapisteen siirto
+  if(G.t==="pan"){mv().E-=(x-G.x)*res();mv().N+=(y-G.y)*res();G.x=x;G.y=y;req();return}
+  if(G.t==="meas"){const [E,N]=toW(x,y);live.E1=E;live.N1=N;const b=liveBearing();msg=`${G.h.kind==="pp"?"PP"+G.h.p.num:"Oma"} → ${fmtB(b.v)} · ${Math.round(b.d)} m`;req();return}
+  if(G.t==="drag"){const [E,N]=toW(x,y);try{st.points[G.h.p.i].mgrs=Core.tmToMgrs(E,N)}catch(e){}req()}});
+function liveBearing(){const h=G.h,dE=live.E1-live.E0,dN=live.N1-live.N0,bt=Math.atan2(dE,dN),d=Math.hypot(dE,dN),f=UNF();
+  let zone,b;if(h.kind==="pp"){const slot=pickSlot(h.p.num),A=pts().find(p=>p.num===pid(st.pos.ppA));
+      zone=34;b=Core.tmBearingToZone(live.E0,live.N0,bt,zone)}
+  else{zone=34;b=Core.tmBearingToZone(live.E0,live.N0,bt,zone);const T=taCorr(),R=T.ref,g=Core.convergence(Z(st.pos.own));
+    const c=T.c*2*Math.PI/f;
+    if(R==="N")b-=c;else if(R==="E")b=b-c+g;else if(R==="T")b+=g}
+  return {v:b*f/(2*Math.PI),d}}
+function pickSlot(n){const P=st.pos,a=pid(P.ppA),b=pid(P.ppB);if(n===a)return "A";if(n===b)return "B";
+  if(!a||!P.brgA)return "A";if(!b||!P.brgB)return "B";return st.map.slot==="A"?"B":"A"}
+function end(e){if(!P.has(e.pointerId))return;const [x,y]=xy(e);P.delete(e.pointerId);if(!G)return;
+  if(G.t==="pinch"){if(P.size===0)G=null;else G={t:"none"};save();return}
+  if(G.t==="vdrag"){if(!G.mv)selV=selV===G.i?-1:G.i;G=null;save();req();return}   // napautus ilman vetoa = valinta päälle tai pois
+  if(G.t==="pan"){const tap=Math.hypot(x-G.x0,y-G.y0)<8;if(tap&&mode==="add")addPP(...toW(x,y));else if(tap&&mode==="area")addV(x,y);G=null;save();return}
+  if(G.t==="drag"){const p=st.points[G.h.p.i];msg=`PP ${p.num} siirretty: ${p.mgrs}`;G=null;save();sync();req();return}
+  if(G.t==="meas"){const b=liveBearing(),h=G.h;live=null;G=null;
+    if(b.d/res()<15){msg="Vedä pidemmälle";req();return}
+    const v=fmtB(b.v);
+    if(h.kind==="pp"){const s=pickSlot(h.p.num);st.pos.mode="pp";st.pos["pp"+s]=String(h.p.num);st.pos["brg"+s]=v;st.map.slot=s;msg=`PP${h.p.num} → ${v} (${s})`}
+    else{st.pos.mode="ta";st.pos.brg=v;st.pos.dist=String(Math.round(b.d));msg=`Oma → ${v} · ${Math.round(b.d)} m`}
+    save();sync();req()}}
+wrap.addEventListener("pointerup",end);wrap.addEventListener("pointercancel",end);
+wrap.addEventListener("wheel",e=>{e.preventDefault();const [x,y]=xy(e);zoomAt(x,y,mv().z-e.deltaY/300)},{passive:false});
+function addPP(E,N){const used=new Set(st.points.map(p=>pid(p.num)));const i=st.points.findIndex(p=>!p.mgrs.trim());
+  if(i<0){msg="Kaikki 20 riviä käytössä – poista piste PP-sivulla";req();return}let n=1;while(used.has(String(n)))n++;
+  let mg;try{mg=Core.tmToMgrs(E,N)}catch(e){msg=String(e);req();return}st.points[i]={num:String(n),mgrs:mg};msg=`PP ${n} lisätty: ${st.points[i].mgrs}`;save();sync();req()}
+function sync(){for(const k of ["own","brg","dist","ppA","brgA","ppB","brgB"])$(k).value=st.pos[k];tjUi();calcTj()}
+$("mModes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.mm;msg="";selV=-1;$("mArea").hidden=mode!=="area";for(const x of $("mModes").children)x.classList.toggle("on",x===b);req()};
+$("mVDel").onclick=()=>{const a=st.area;if(!a.length)return;a.splice(selV>=0&&selV<a.length?selV:a.length-1,1);selV=-1;save();req()};   // valittu piste, muuten viimeisin
+{const b=$("mAClr");let arm=0,tm=0;const idle=()=>{clearTimeout(tm);arm=0;b.textContent="Tyhjennä alue"};   // koko alueen poisto vahvistetaan toisella painalluksella
+ b.onclick=()=>{if(!st.area.length)return;if(!arm){arm=1;b.textContent="Vahvista";tm=setTimeout(idle,3000);return}idle();st.area=[];selV=-1;save();req()}}
+$("mIn").onclick=()=>zoomAt(W/2,H/2,Math.round(mv().z)+1);$("mOut").onclick=()=>zoomAt(W/2,H/2,Math.round(mv().z)-1);
+$("mFit").onclick=()=>{const g=geom(),L=[...pts().map(p=>p.t),...(g.own?[g.own]:[]),...(g.target?[g.target]:[]),...st.area.map(([E,N])=>({E,N}))];if(!L.length)return;
+  const e0=Math.min(...L.map(p=>p.E)),e1=Math.max(...L.map(p=>p.E)),n0=Math.min(...L.map(p=>p.N)),n1=Math.max(...L.map(p=>p.N));
+  mv().E=(e0+e1)/2;mv().N=(n0+n1)/2;const span=Math.max(e1-e0,(n1-n0)*W/H,500)*1.4;mv().z=Math.max(1,Math.min(14,Math.log2(R0*W/span)));save();req()};
+$("mGear").onclick=()=>{$("mSet").hidden=!$("mSet").hidden;est();store();if(!$("mSet").hidden)$("mSet").scrollIntoView({behavior:"smooth"})};
+$("mKey").value=mv().key;$("mKey").addEventListener("input",()=>{mv().key=$("mKey").value;save();for(const [,im] of imgs)im.remove();imgs.clear();req()});
+$("mDet").value=mv().det;$("mDet").onchange=()=>{mv().det=$("mDet").value;save();est()};
+function tilesFor(){const [e0,n1]=toW(0,0),[e1,n0]=toW(W,H),maxL=+mv().det,out=[];
+  for(let L=5;L<=maxL;L++){const tM=TS*R0/2**L;for(let r=Math.floor((Y0-n1)/tM);r<=Math.floor((Y0-n0)/tM);r++)for(let c=Math.floor((e0-X0)/tM);c<=Math.floor((e1-X0)/tM);c++)if(r>=0&&c>=0)out.push([L,r,c])}return out}
+function est(){if(!W)size();const n=tilesFor().length,km=((W*res())/1000).toFixed(1),km2=((H*res())/1000).toFixed(1);
+  $("mEst").textContent=`Näkyvä alue ${km} × ${km2} km: ${n} karttaruutua, noin ${Math.max(1,Math.round(n*25/1024))} Mt.`+(n>9000?" Liian suuri – zoomaa lähemmäs.":"");return n}
+async function store(){try{const c=await caches.open(TC),k=await c.keys();$("mStore").textContent=`Tallennettuna ${k.length} karttaruutua.`;
+    if(navigator.storage&&navigator.storage.estimate){const q=await navigator.storage.estimate();$("mStore").textContent+=` Käytetty ${Math.round(q.usage/1048576)} Mt.`}}catch(e){$("mStore").textContent="Tallennus ei ole käytettävissä tässä selaimessa."}}
+$("mDl").onclick=async()=>{if(!mv().key.trim()){$("mEst").textContent="Syötä ensin API-avain.";return}
+  const list=tilesFor();if(list.length>9000){est();return}dlStop=false;$("mStop").hidden=false;$("mDl").disabled=true;
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  let done=0,fail=0;const c=await caches.open(TC);let idx=0;
+  async function worker(){while(idx<list.length&&!dlStop){const [L,r,cc]=list[idx++],k=HOST+path(L,r,cc);
+      try{if(!(await c.match(k))){let resp;try{resp=await fetch(url(L,r,cc),{mode:"cors"})}catch(e){resp=await fetch(url(L,r,cc),{mode:"no-cors"})}
+          if(resp.ok||resp.type==="opaque")await c.put(k,resp);else fail++}}catch(e){fail++}
+      done++;$("mBar").style.width=(100*done/list.length)+"%";$("mEst").textContent=`Tallennetaan ${done}/${list.length}${fail?` (virheitä ${fail})`:""}`}}
+  await Promise.all([1,2,3,4,5,6].map(worker));$("mStop").hidden=true;$("mDl").disabled=false;
+  $("mEst").textContent=dlStop?`Keskeytetty: ${done}/${list.length} tallennettu.`:fail?`Valmis, ${fail} ruutua epäonnistui (tarkista avain ja verkko).`:`Valmis: ${list.length} karttaruutua tallennettu.`;store()};
+$("mStop").onclick=()=>{dlStop=true};
+$("mClear").onclick=async()=>{try{await caches.delete(TC)}catch(e){}store();$("mEst").textContent="Tallennetut kartat poistettu."};
+window.addEventListener("resize",()=>{if(page==="map"){size();req()}});
+function open(){size();if(!mv().key.trim())$("mSet").hidden=false;est();req()}
+return {open,render:req}})();
+
+// ---------- ±-painikkeet (iPhonen numeronäppäimistössä ei ole miinusta) ----------
+function addPm(root){root.querySelectorAll("input[data-neg]:not([data-pm])").forEach(el=>{el.dataset.pm=1;const w=document.createElement("div");w.className="pm";
+  el.parentNode.insertBefore(w,el);w.appendChild(el);const b=document.createElement("button");b.type="button";b.textContent="±";b.setAttribute("aria-label","Vaihda etumerkki");
+  b.onclick=()=>{if(document.activeElement===el)el.blur();   // avoin (tyhjänä näkyvä) kenttä ensin kiinni, jotta etumerkki vaihtuu voimassa olevasta arvosta
+    const v=el.value.trim();el.value=v.startsWith("-")?v.slice(1):"-"+(v||"0");el.dispatchEvent(new Event("input",{bubbles:true}))};w.appendChild(b)})}
+addPm(document.body);   // sivun pysyvät kentät
+// ---------- oma näppäimistö ja valintalista (yötila) ----------
+// Puhelimen näppäimistöä ja <select>-valintalistaa ei voi värittää verkkosivulta, joten ne eivät seuraa yötilaa.
+// Kun oma tila on päällä (st.kbd: "night" = vain yötilassa, "always" = aina, "off" = ei koskaan):
+//  - kentille asetetaan inputmode="none" (puhelimen näppäimistö ei aukea) ja näytetään #kb
+//  - <select> ei avaudu itse (CSS: pointer-events:none), vaan sen label-napautus avaa #sh-listan
+// Molemmat lähettävät tavalliset input- ja change-tapahtumat, joten muu koodi toimii muuttamatta.
+// Kenttä, jolla on data-syskb, käyttää aina puhelimen näppäimistöä (liittäminen: API-avain, varmuuskopio).
+const Ui=(()=>{
+const kb=$("kb"),kk=$("kbKeys"),sh=$("sh"),shL=$("shL");
+const on=()=>st.kbd==="always"||(st.kbd!=="off"&&!!st.night);
+const elig=el=>!!el&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&el.type==="text"))&&!el.hasAttribute("data-syskb")&&!el.disabled&&!el.readOnly;
+const imOf=el=>el.dataset.im??el.getAttribute("inputmode")??"";          // kentän alkuperäinen inputmode
+const setIm=(el,v)=>{if(v)el.setAttribute("inputmode",v);else el.removeAttribute("inputmode")};
+const dirty=new WeakSet();                                                // kentät, joita oma näppäimistö on muuttanut
+let cur=null,layer="num",shift=0,sys=null,swap=false,rep=0,selEl=null,ses=null;   // shift: 0 pienet, 1 yksi iso, 2 lukittu
+function sync(){const a=on();document.body.classList.toggle("cui",a);
+  for(const el of document.querySelectorAll("input,textarea")){if(!elig(el)||el===sys)continue;
+    if(a){if(!("im" in el.dataset))el.dataset.im=el.getAttribute("inputmode")||"";el.setAttribute("inputmode","none")}
+    else if("im" in el.dataset){setIm(el,el.dataset.im);delete el.dataset.im}}
+  if(!a){hide();closeSel()}}
+function labelOf(el){const l=el.closest("label");if(l)for(const n of l.childNodes)if(n.nodeType===3&&n.nodeValue.trim())return n.nodeValue.trim();
+  return el.getAttribute("aria-label")||el.placeholder||""}
+// --- tyhjä pohja: lukukenttä (ja data-fresh-kenttä) avautuu tyhjänä, jotta uuden arvon voi kirjoittaa pyyhkimättä vanhaa ---
+// Toimii sekä puhelimen että omalla näppäimistöllä. Vanha arvo näkyy himmeänä vihjeenä ja palaa kenttään, jos siitä poistutaan
+// kirjoittamatta. Tila (st) ei muutu ennen kuin käyttäjä kirjoittaa, koska avaaminen ja palautus eivät lähetä tapahtumia.
+// Kentän saa oikeasti tyhjäksi askelpalauttimella (tai oman näppäimistön Tyhjennä-näppäimellä).
+// ses = avoinna oleva kenttä {el, v: arvo avattaessa, ph: alkuperäinen vihjeteksti, raw: true kunnes kenttään kirjoitetaan}
+const blank=el=>elig(el)&&el.tagName==="INPUT"&&(/^(decimal|numeric)$/.test(imOf(el))||el.hasAttribute("data-fresh"));
+const raw=el=>!!ses&&ses.el===el&&ses.raw;
+function typed(el){if(!raw(el))return;ses.raw=false;if(ses.ph==null)el.removeAttribute("placeholder");else el.setAttribute("placeholder",ses.ph)}
+function leave(el){if(!ses||ses.el!==el)return;const v=ses.v,r=ses.raw;typed(el);ses=null;if(r&&el.value==="")el.value=v}
+function begin(el){if(ses&&ses.el===el)return;                 // sama kenttä: ikkuna palasi etualalle tai näppäimistö vaihtui
+  if(ses)leave(ses.el);                                        // varmistus: edellinen kenttä kuntoon, vaikka sen focusout olisi jäänyt tulematta
+  ses={el,v:"",ph:null,raw:false};
+  if(blank(el)&&el.value!==""){ses.v=el.value;ses.ph=el.getAttribute("placeholder");ses.raw=true;el.setAttribute("placeholder",el.value);el.value=""}}
+const settle=()=>{if(ses&&document.activeElement!==ses.el)leave(ses.el)};
+// --- näppäimistö: K = näppäin (teksti, toiminto tai merkki, luokka, leveys, pois käytöstä), L = kirjain ---
+const K=(t,a,c,w,off)=>({t,a:a||t,c:c||"",w:w||1,off});
+const L=ch=>({l:ch,c:"",w:1});
+const ARIA={bk:"Poista merkki",pm:"Vaihda etumerkki",prev:"Edellinen kenttä",next:"Seuraava kenttä",shift:"Isot kirjaimet",layer:"Vaihda merkistö",sys:"Puhelimen näppäimistö"," ":"Välilyönti"};
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC={bk:svg('<path d="M9 6h11v12H9l-6-6z"/><path d="M12.5 9.5l4 5M16.5 9.5l-4 5"/>'),prev:svg('<path d="M15 5l-7 7 7 7"/>'),next:svg('<path d="M9 5l7 7-7 7"/>'),
+  sys:svg('<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8.5 14h7"/>')};
+const icShift=()=>svg('<path d="M12 3l8 9h-4.5v5h-7v-5H4z"/>'+(shift===2?'<path d="M8.5 20.5h7"/>':""));
+function rows(){
+  if(layer==="num")return [["1","2","3",K("","bk","fn")],["4","5","6",K("±","pm","fn",1,!cur.hasAttribute("data-neg"))],
+    ["7","8","9",K("-","-","fn",1,!cur.hasAttribute("data-dash"))],[K(",",",","",1,imOf(cur)!=="decimal"),"0",K("","prev","fn"),K("","next","go")]];
+  const last=[K(layer==="sym"?"ABC":"#+=","layer","fn",1.7),K("","sys","fn",1.3),"-",K("väli"," ","fn",4.2),".",K("","prev","fn",1.3),K("","next","go",1.3)];
+  if(layer==="sym")return [[..."1234567890"],[...".,-/:;()+=°"],[..."'\"″!?&%@_*#"],[..."×÷<>[]~€$",K("","bk","fn",1.7)],last];
+  return [[..."1234567890"],[..."qwertyuiopå"].map(L),[..."asdfghjklöä"].map(L),[K("","shift","fn",1.7),...[..."zxcvbnm"].map(L),K("","bk","fn",1.7)],last]}
+function draw(){clearTimeout(rep);const up=shift>0;kb.classList.toggle("num",layer==="num");
+  kk.innerHTML=rows().map(r=>'<div class="kr">'+r.map(k=>{if(typeof k==="string")k=K(k);
+    const t=k.l?(up?k.l.toUpperCase():k.l):k.t,a=k.l?t:k.a,face=a==="shift"?icShift():IC[a]||esc(t);
+    return `<button type="button" tabindex="-1" data-a="${esc(a)}"${k.l?` data-l="${k.l}"`:""} class="${k.c}${k.off?" off":""}${a==="shift"&&shift?" lit":""}" style="flex-grow:${k.w}"${ARIA[a]?` aria-label="${ARIA[a]}"`:""}${k.off?' aria-disabled="true"':""}>${face}</button>`}).join("")+"</div>").join("");
+  document.body.style.setProperty("--kbh",kb.offsetHeight+"px")}
+function relabel(){const up=shift>0;for(const b of kk.querySelectorAll("[data-l]")){const t=up?b.dataset.l.toUpperCase():b.dataset.l;b.textContent=t;b.dataset.a=t}
+  const s=kk.querySelector('[data-a="shift"]');if(s){s.classList.toggle("lit",shift>0);s.innerHTML=icShift()}}
+const fire=el=>{dirty.add(el);el.dispatchEvent(new Event("input",{bubbles:true}))};
+function ins(t){const el=cur,v=el.value,s=el.selectionStart??v.length,e=el.selectionEnd??s;
+  if(el.maxLength>0&&v.length-(e-s)+t.length>el.maxLength)return;
+  el.setRangeText(t,s,e,"end");fire(el)}
+function bksp(){const el=cur;if(!el)return;let s=el.selectionStart??el.value.length;const e=el.selectionEnd??s;if(s===e){if(!s)return;s--}el.setRangeText("",s,e,"end");fire(el)}
+function step(d){const list=[...document.querySelectorAll("section.on input,section.on textarea")].filter(x=>elig(x)&&x.offsetParent),n=list[list.indexOf(cur)+d];
+  if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(e){}}else if(d>0)cur.blur()}
+// ⌨: tämä kenttä puhelimen näppäimistölle, kunnes kentästä poistutaan (erikoismerkit, liittäminen, sanelu)
+function toSys(el){hide();sys=el;swap=true;el.blur();setIm(el,el.dataset.im);el.focus();swap=false}
+function press(b){const el=cur,a=b.dataset.a;if(!el)return;
+  if(a==="bk"){if(raw(el)){fire(el);return}                    // koskematon kenttä: vanha arvo pois, tyhjä jää voimaan
+    bksp();clearTimeout(rep);rep=setTimeout(function f(){bksp();rep=setTimeout(f,60)},420)}
+  else if(a==="clr"){if(el.value!==""||raw(el)){el.value="";fire(el)}if(layer==="abc"&&shift===0){shift=1;relabel()}}
+  else if(a==="pm"){const v=el.value.trim();el.value=v.startsWith("-")?v.slice(1):"-"+v;fire(el)}   // tyhjässä kentässä aloittaa negatiivisen luvun
+  else if(a==="prev")step(-1);else if(a==="next")step(1);
+  else if(a==="done")el.blur();
+  else if(a==="shift"){shift=(shift+1)%3;relabel()}
+  else if(a==="layer"){layer=layer==="sym"?"abc":"sym";draw()}
+  else if(a==="sys")toSys(el);
+  else{ins(a);if(b.dataset.l&&shift===1){shift=0;relabel()}}}
+function reveal(){if(!cur)return;const r=cur.getBoundingClientRect(),top=document.querySelector("header").getBoundingClientRect().bottom+8,bot=kb.getBoundingClientRect().top-10;
+  if(r.bottom>bot)window.scrollBy(0,r.bottom-bot);else if(r.top<top)window.scrollBy(0,r.top-top)}
+function open(el){const m=imOf(el),base=m==="decimal"||m==="numeric"?"num":"abc";
+  if(cur!==el||(layer==="num")!==(base==="num")){layer=base;shift=base==="abc"?(el.getAttribute("autocapitalize")==="characters"?2:el.value?0:1):0}
+  cur=el;$("kbLab").textContent=labelOf(el);$("kbOld").textContent=ses&&ses.el===el&&ses.v!==""?"oli "+ses.v:"";kb.classList.add("on");document.body.classList.add("kbon");draw();requestAnimationFrame(reveal)}
+function hide(){clearTimeout(rep);if(!cur&&!kb.classList.contains("on"))return;cur=null;kb.classList.remove("on");document.body.classList.remove("kbon")}
+// näppäimet eivät saa viedä kohdistusta kentältä: touchstart/mousedown estetään, toiminto tehdään pointerdownissa
+kb.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
+kb.addEventListener("mousedown",e=>e.preventDefault());
+kb.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b||b.classList.contains("off"))return;b.classList.add("dn");press(b)});
+const up=()=>{clearTimeout(rep);for(const b of kb.querySelectorAll(".dn"))b.classList.remove("dn")};
+for(const t of ["pointerup","pointercancel"])document.addEventListener(t,up);window.addEventListener("blur",up);
+document.addEventListener("focusin",e=>{const el=e.target;if(!swap)begin(el);if(on()&&elig(el)&&el!==sys)open(el);else hide()});
+document.addEventListener("focusout",e=>{const el=e.target;
+  if(!swap&&!(document.activeElement===el&&!document.hasFocus()))leave(el);                  // ikkunan jäädessä taustalle kenttä pysyy auki
+  if(dirty.has(el)){dirty.delete(el);el.dispatchEvent(new Event("change",{bubbles:true}))}   // selain ei lähetä changea ohjelmallisista muutoksista
+  if(swap)return;if(el===sys){sys=null;sync()}
+  setTimeout(()=>{if(cur&&document.activeElement!==cur)hide()},0)});
+document.addEventListener("change",e=>{if(raw(e.target)){e.stopImmediatePropagation();return}dirty.delete(e.target)},true);   // koskematon kenttä ei ole muuttunut
+document.addEventListener("input",e=>typed(e.target),true);                                   // kirjoitus alkoi: vihje pois, kenttä on käyttäjän
+// askelpalautin avatussa, vielä koskemattomassa kentässä = tyhjennä kenttä oikeasti (puhelimen ja fyysinen näppäimistö)
+document.addEventListener("keydown",e=>{if((e.key==="Backspace"||e.key==="Delete")&&raw(e.target)){e.preventDefault();fire(e.target)}},true);
+document.addEventListener("beforeinput",e=>{if(raw(e.target)&&/^delete/.test(e.inputType||""))fire(e.target)},true);
+// --- valintalista ---
+const row=o=>`<button type="button" role="option" data-i="${o.index}" aria-selected="${o.selected}"${o.selected?' class="on"':""}${o.disabled?" disabled":""}><span>${esc(o.textContent)}</span></button>`;
+function openSel(s){unfocus();selEl=s;$("shT").textContent=labelOf(s);let h="",g="",gi=0;
+  for(const c of s.children){
+    if(c.tagName==="OPTGROUP"){g+=`<button type="button" data-g="${gi}">${esc(c.label)}</button>`;h+=`<div id="shg${gi++}"><div class="gh">${esc(c.label)}</div>${[...c.children].map(row).join("")}</div>`}
+    else if(c.tagName==="OPTION")h+=row(c)}
+  shL.innerHTML=h;$("shG").innerHTML=gi>1?g:"";sh.classList.add("on");
+  const c=shL.querySelector(".on");shL.scrollTop=c?c.offsetTop-(shL.clientHeight-c.offsetHeight)/2:0}
+function closeSel(){sh.classList.remove("on");selEl=null;shL.innerHTML=""}
+sh.addEventListener("click",e=>{const b=e.target.closest("button");
+  if(e.target.classList.contains("shb")||(b&&b.id==="shX")){closeSel();return}
+  if(!b)return;
+  if(b.dataset.g!=null){shL.scrollTop=$("shg"+b.dataset.g).offsetTop;return}
+  const s=selEl,i=+b.dataset.i;closeSel();
+  if(s&&s.selectedIndex!==i){s.selectedIndex=i;s.dispatchEvent(new Event("input",{bubbles:true}));s.dispatchEvent(new Event("change",{bubbles:true}))}});
+document.addEventListener("click",e=>{if(!on())return;const t=e.target;if(!t.closest||t.closest("#sh,#kb"))return;
+  let s=t.closest("select");if(!s&&!t.closest("input,textarea,button,a")){const l=t.closest("label");s=l&&l.querySelector("select")}
+  if(s&&!s.disabled){e.preventDefault();openSel(s)}},true);
+document.addEventListener("mousedown",e=>{if(on()&&e.target.tagName==="SELECT")e.preventDefault()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sh.classList.contains("on")){closeSel();return}
+  if(on()&&e.target.tagName==="SELECT"&&[" ","Enter","ArrowDown","ArrowUp"].includes(e.key)){e.preventDefault();openSel(e.target)}},true);
+// uudelleenpiirretyt kentät (paikkapisteet ja muistiinpanorivit) samaan tilaan; tarkkaillaan vain niiden säiliöitä, ei koko sivua.
+// Jos avoin kenttä hävisi piirrossa, näppäimistö suljetaan.
+{const mo=new MutationObserver(()=>{if(cur&&!cur.isConnected)hide();sync()});for(const el of document.querySelectorAll("#ppList,.ntb tbody"))mo.observe(el,{childList:true})}
+$("kbdSel").addEventListener("change",()=>{st.kbd=$("kbdSel").value;save();applyNight()});
+return {sync,hide,settle}})();
+// ---------- muistiinpanot ----------
+// Jokaisella toimintosivulla on oma muistiinpanotaulukko. Sarakkeet: aika ja päivä (puhelimen kellosta rivin lisäyshetkellä),
+// tapahtuma (vapaa teksti) ja laji (pudotusvalikko). Rivejä tulee sitä mukaa kuin niitä lisätään.
+// Rivit ovat lisäysjärjestyksessä taulukossa st.notes: {t: aikaleima (ms), pg: sivu, txt: tapahtuma, k: laji}. Ne tallentuvat
+// puhelimeen muun tilan mukana ja tulevat varmuuskopioon. Kopioi vie rivit tekstinä leikepöydälle (liitettäväksi esim.
+// Signal-viestiin) ja Jaa avaa puhelimen jakovalikon. Rivin ajan napautus valitsee rivin: Kopioi, Jaa ja Poista koskevat
+// valittuja rivejä, ilman valintaa Kopioi ja Jaa kaikkia ja Poista viimeisintä riviä.
+const Notes=(()=>{
+const PAGES=["map","pp","tj","kolmio"],KINDS=[["radio","radio"],["viesti","viesti"],["lahetti","lähetti"],["havainto","havainto"]],MAX=2000;
+const p2=n=>String(n).padStart(2,"0");
+const clock=t=>{const d=new Date(t);return p2(d.getHours())+"."+p2(d.getMinutes())};
+const day=t=>{const d=new Date(t);return d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear()};
+const kind=k=>(KINDS.find(x=>x[0]===k)||KINDS[0])[1];
+const cnt=n=>n===1?"1 rivi":n+" riviä";
+const rowsOf=pg=>st.notes.map((n,i)=>({n,i})).filter(r=>pg==="all"||r.n.pg===pg);   // i = indeksi taulukossa st.notes
+const q=(pg,x)=>$("n-"+pg).querySelector(x);
+const sel=new Set();let arm=null,armT=0;   // valitut rivit (indeksit) ja vahvistusta odottava poisto {pg, what, key, auto}
+function say(pg,t,err){const m=$("nm-"+pg);m.textContent=t||"";m.className="msg"+(err?" err":"")}
+// vahvistuksen odotus päättyy; jos poistettava rivi merkittiin valituksi vain vahvistuksen ajaksi, merkintä puretaan
+function disarm(){clearTimeout(armT);const a=arm;arm=null;if(!a)return;if(a.auto){for(const i of a.auto)sel.delete(i);mark(a.pg)}labels(a.pg)}
+function fit(ta){ta.style.height="auto";ta.style.height=Math.max(44,ta.scrollHeight+2)+"px"}   // kenttä kasvaa tekstin mukana
+function fitAll(pg){const A=[...$("nb-"+pg).querySelectorAll("textarea")];for(const ta of A)ta.style.height="auto";   // ensin luvut, sitten kirjoitukset: yksi asettelukierros
+  const H=A.map(ta=>ta.scrollHeight);A.forEach((ta,i)=>{ta.style.height=Math.max(44,H[i]+2)+"px"})}
+// Kopioitava teksti kentässä, josta sen voi valita ja kopioida myös käsin: Asetukset-sivulla aina, muilla sivuilla vain jos kopiointi ei onnistunut.
+function view(pg,t,pickIt){const v=$("nv-"+pg);v.hidden=t==null;if(t==null){v.value="";return}
+  v.value=t;v.style.height="auto";v.style.height=Math.min(260,Math.max(44,v.scrollHeight+2))+"px";
+  if(pickIt)try{v.focus();v.select();v.setSelectionRange(0,t.length)}catch(e){}}
+function badge(){const n=rowsOf(PAGES.includes(page)?page:"all").length;$("nCnt").textContent=n?(n>99?"99+":String(n)):""}
+function labels(pg){const all=rowsOf(pg),n=all.length;
+  if(pg==="all"){const L=pick("all");$("nc-all").textContent=n?cnt(n):"ei muistiinpanoja";$("nx-all").hidden=!n;view("all",L.length?L.map(line).join("\n"):null);badge();return}
+  const s=all.filter(r=>sel.has(r.i)).length,on=w=>!!arm&&arm.pg===pg&&arm.what===w;
+  $("nc-"+pg).textContent=n?cnt(n)+(s?" · valittu "+s:""):"";$("nt-"+pg).hidden=!n;$("nx-"+pg).hidden=!n;
+  q(pg,"[data-ncopy]").textContent=s?`Kopioi (${s})`:"Kopioi kaikki";q(pg,"[data-nshare]").textContent=s?`Jaa (${s})`:"Jaa kaikki";
+  q(pg,"[data-ndel]").textContent=on("del")?"Vahvista":s?`Poista (${s})`:"Poista viimeisin";q(pg,"[data-nclr]").textContent=on("clr")?"Vahvista":"Tyhjennä";badge()}
+function mark(pg){for(const tr of $("nb-"+pg).children){const s=sel.has(+tr.dataset.i);tr.classList.toggle("sel",s);tr.querySelector("[data-nsel]").setAttribute("aria-pressed",s)}}
+function render(pg){   // textarea-tagin jälkeinen rivinvaihto ei kuulu tekstiin (selain ohittaa sen), joten tekstin oma alkurivinvaihto säilyy
+  $("nb-"+pg).innerHTML=rowsOf(pg).map(({n,i},r)=>`<tr data-i="${i}"${sel.has(i)?' class="sel"':""}>`+
+    `<td><button type="button" class="nts" data-nsel aria-pressed="${sel.has(i)}" aria-label="Valitse rivi ${r+1}, ${clock(n.t)}"><b>${clock(n.t)}</b><span>${day(n.t)}</span></button></td>`+
+    `<td><textarea rows="1" data-nf="txt" maxlength="2000" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="tapahtuma" aria-label="Tapahtuma, rivi ${r+1}">\n${esc(n.txt)}</textarea></td>`+
+    `<td><label><select data-nf="k" aria-label="Laji, rivi ${r+1}">${KINDS.map(([v,l])=>`<option value="${v}"${v===n.k?" selected":""}>${l}</option>`).join("")}</select></label></td></tr>`).join("");
+  view(pg,null);labels(pg);Ui.sync();fitAll(pg)}
+function add(pg){if(st.notes.length>=MAX){say(pg,`Muistiinpanoja on jo ${MAX} – poista vanhoja ennen uuden lisäämistä`,1);return}
+  unfocus();disarm();sel.clear();st.notes.push({t:Date.now(),pg,txt:"",k:KINDS[0][0]});save();render(pg);say(pg,"");
+  const ta=$("nb-"+pg).querySelector("tr:last-child textarea");if(ta)ta.focus()}   // kirjoitus alkaa heti uudelta riviltä
+function toggle(pg,i){const was=sel.has(i);disarm();if(was)sel.delete(i);else sel.add(i);mark(pg);labels(pg);say(pg,"")}
+function del(pg){const all=rowsOf(pg);if(!all.length)return;
+  const own=all.filter(r=>sel.has(r.i)),tg=own.length?own:[all[all.length-1]];   // valitut rivit, muuten viimeisin
+  const key=tg.map(r=>r.i).join(),armed=!!arm&&arm.pg===pg&&arm.what==="del"&&arm.key===key;
+  if(!armed&&tg.some(r=>r.n.txt.trim())){   // tekstiä sisältävän rivin poisto vahvistetaan toisella painalluksella; poistettava rivi näytetään valittuna
+    disarm();const auto=tg.filter(r=>!sel.has(r.i)).map(r=>r.i);for(const i of auto)sel.add(i);arm={pg,what:"del",key,auto};mark(pg);labels(pg);
+    say(pg,(tg.length===1?`Poistetaanko rivi ${clock(tg[0].n.t)}?`:`Poistetaanko ${tg.length} riviä?`)+" Vahvista painamalla uudelleen.",1);
+    armT=setTimeout(()=>{disarm();say(pg,"")},4000);return}
+  unfocus();clearTimeout(armT);arm=null;const kill=new Set(tg.map(r=>r.i));st.notes=st.notes.filter((n,i)=>!kill.has(i));sel.clear();save();render(pg);
+  say(pg,tg.length===1?"Rivi poistettu":`${tg.length} riviä poistettu`)}
+function clr(pg){const n=rowsOf(pg).length;if(!n)return;
+  if(!(arm&&arm.pg===pg&&arm.what==="clr")){disarm();arm={pg,what:"clr"};labels(pg);
+    say(pg,`Poistetaanko tämän sivun kaikki muistiinpanot (${cnt(n)})? Vahvista painamalla uudelleen.`,1);armT=setTimeout(()=>{disarm();say(pg,"")},4000);return}
+  unfocus();clearTimeout(armT);arm=null;st.notes=st.notes.filter(x=>x.pg!==pg);sel.clear();save();render(pg);say(pg,"Muistiinpanot tyhjennetty")}
+// --- kopiointi ja jako: yksi rivi = "päivä aika laji: tapahtuma"; tyhjät rivit jätetään pois ---
+function line(n){return `${day(n.t)} ${clock(n.t)} ${kind(n.k)}: ${n.txt.trim()}`}
+function pick(pg){const all=rowsOf(pg),s=pg==="all"?[]:all.filter(r=>sel.has(r.i)),L=(s.length?s:all).map(r=>r.n).filter(n=>n.txt.trim());
+  return pg==="all"?L.slice().sort((a,b)=>a.t-b.t):L}
+async function put(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.setAttribute("data-syskb","");   // varatapa, jos selain ei salli leikepöytärajapintaa
+    a.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0";
+    document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}}
+async function copy(pg){const L=pick(pg);if(!L.length){say(pg,"Ei kopioitavaa: riveillä ei ole tekstiä",1);return}
+  const t=L.map(line).join("\n"),ok=await put(t);
+  if(ok){if(pg!=="all")view(pg,null);say(pg,`Kopioitu ${cnt(L.length)} – liitä viestiin (esim. Signal)`);return}
+  view(pg,t,1);say(pg,"Kopiointi ei onnistunut. Teksti on alla: paina sitä pitkään ja valitse Kopioi.",1)}   // viimeinen keino: teksti näkyviin käsin kopioitavaksi
+async function share(pg){const L=pick(pg);if(!L.length){say(pg,"Ei jaettavaa: riveillä ei ole tekstiä",1);return}
+  try{await navigator.share({text:L.map(line).join("\n")});say(pg,"")}
+  catch(e){if(e&&e.name==="AbortError")return;say(pg,"Jakaminen ei onnistunut – käytä Kopioi-painiketta",1)}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nsel],[data-nadd],[data-ncopy],[data-nshare],[data-ndel],[data-nclr]");if(!b)return;
+  const pg=b.closest(".nt").dataset.pg,d=b.dataset;
+  if("nsel" in d)toggle(pg,+b.closest("tr").dataset.i);else if("nadd" in d)add(pg);else if("ncopy" in d)copy(pg);
+  else if("nshare" in d)share(pg);else if("ndel" in d)del(pg);else clr(pg)});
+const noteOf=el=>el&&el.dataset&&el.dataset.nf?st.notes[+el.closest("tr").dataset.i]:null;
+document.addEventListener("input",e=>{const el=e.target,n=noteOf(el);if(!n)return;if(el.dataset.nf==="txt"){n.txt=el.value;fit(el)}else n.k=el.value;save()});
+document.addEventListener("change",e=>{const el=e.target,n=noteOf(el);if(n&&el.dataset.nf==="k"){n.k=el.value;save()}});
+window.addEventListener("resize",()=>{if(PAGES.includes(page))fitAll(page);else labels("all")});
+// Otsikkopalkin kynäpainike vie sivun muistiinpanojen loppuun (alapalkin yläpuolelle) ja toisella painalluksella takaisin sivun alkuun.
+// Kartalla osio on piilossa, kunnes painiketta painetaan, ja piiloutuu taas, kun palataan karttaan.
+$("bNote").onclick=()=>{unfocus();const pg=PAGES.includes(page)?page:"all",c=$("n-"+pg),top=$("nav").getBoundingClientRect().top;
+  if(!c.hidden&&c.getBoundingClientRect().bottom<=top+2){if(pg==="map")c.hidden=true;window.scrollTo({top:0,behavior:"smooth"});return}
+  c.hidden=false;if(pg!=="all")fitAll(pg);const d=c.getBoundingClientRect().bottom-top+10;if(d>0)window.scrollBy({top:d,behavior:"smooth"})};
+function open(s){disarm();sel.clear();$("n-map").hidden=true;if(PAGES.includes(s))render(s);else labels("all");badge()}   // sivu vaihtui
+function init(){disarm();sel.clear();for(const p of PAGES)render(p);labels("all");for(const b of document.querySelectorAll("[data-nshare]"))b.hidden=!navigator.share}
+return {init,open}})();
+// ---------- käynnistys ----------
+function init(){unfocus();for(const k of PO)$(k).value=st.pos[k];for(const k of PPS)$(k).value=st.pos[k];
+  $("kbdSel").value=st.kbd;
+  applyNight();tjUi();calcTj();renderPts();if(window.triInit)triInit();Notes.init()}
+init();show(page);
+$("ver").textContent=`${APP} · versio ${VERSION} · ${storeOk?"tiedot tallentuvat tähän laitteeseen":"HUOM: selain ei salli tallennusta – tiedot katoavat suljettaessa"} · ei käytä verkkoa`;
+if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top){const sw=navigator.serviceWorker,had=!!sw.controller;
+  sw.register("sw.js").catch(()=>{});
+  // Kun uusi versio on latautunut taustalla ja ottanut sivun hallintaansa (sw.js: skipWaiting + clients.claim), tarjotaan uudelleenlataus.
+  // Ensiasennuksessa (had=false) ilmoitusta ei näytetä. Tiedot ovat tallessa, joten lataus ei hävitä mitään.
+  sw.addEventListener("controllerchange",()=>{if(had)$("upd").hidden=false});
+  $("upd").onclick=()=>location.reload()}
+}
+</script>
+</body>
+</html>
