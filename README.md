@@ -1,6 +1,6 @@
 # TA-laskin
 
-Offline-verkkosovellus iPhoneen. Sivut: Asema, Kortti, Kolmio, TJ, PP, Kartta, Viestintä ja Profiili.
+Offline-verkkosovellus iPhoneen. Sivut: Asema, Kortti, Kolmio, TJ, PP, Kartta ja Viestintä. Profiili avautuu oikean yläkulman painikkeesta.
 
 Osoite: https://pla1980.github.io/PST/
 

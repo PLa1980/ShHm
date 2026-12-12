@@ -12,7 +12,7 @@ Sovellus ei käytä verkkoa laskennassa. Verkkoyhteys tarvitaan vain kerran asen
 7. Testaa: laita lentotila päälle ja avaa sovellus Koti-valikosta. Sen pitää toimia.
 
 Tiedot (profiilit, paikkapisteet, TA-kortti) tallentuvat vain tähän puhelimeen.
-Ota varmuuskopio Profiili-sivulta (Varmuuskopio -> Kopioi tiedot).
+Ota varmuuskopio Profiili-sivulta (oikean yläkulman painike -> Varmuuskopio -> Kopioi tiedot).
 Huom: julkinen GitHub-sivu sisältää vain ohjelman, ei sinun tietojasi.
 
 KARTTA (versio web 1.1)
@@ -73,7 +73,7 @@ VIESTINTÄ (versio web 2.8)
 - Uusi Viestintä-välilehti alapalkissa: yksi yhteinen viestiloki. "+ Lisää merkintä" tekee uuden rivin. Sarakkeet:
   1. Aika ja päivä: tulevat puhelimen kellosta sillä hetkellä, kun merkintä lisätään. Niitä ei voi muokata.
   2. Tapahtuma: vapaa teksti. Kenttä kasvaa tekstin mukana.
-  3. Laji: pudotusvalikko radio / viesti / lähetti / havainto.
+  3. Laji: pudotusvalikko radio / viesti / havainto.
 - Sama loki on myös jokaisen sivun lopussa (Asema, Kortti, Kolmio, TJ, PP, Kartta): siellä näkyvät kolme uusinta
   merkintää, "Näytä aiemmat merkinnät" näyttää loput, ja "+ Lisää merkintä" lisää merkinnän suoraan lokiin.
   Merkinnän voi siis tehdä miltä sivulta tahansa. Merkinnät tallentuvat heti (enintään 2000).
@@ -95,8 +95,25 @@ VIESTINTÄ (versio web 2.8)
   avataan seuraavan kerran verkossa. Päivityksessä tiedostot haetaan aina palvelimelta, joten selaimen välimuistissa oleva
   vanha versio ei enää voi jäädä voimaan.
 
+PROFIILI-PAINIKE, VIESTINNÄN LAJIT JA PUHELIMEN SIJAINTI (versio web 2.9)
+- Profiili-painike on nyt oikeassa yläkulmassa YÖ-painikkeen vieressä, entisen lukituspainikkeen paikalla. Alapalkissa ovat
+  muut sivut. Profiili-sivulla painike näkyy korostettuna. Napauta sitä uudelleen palataksesi sivulle, jolta tulit.
+- Lukituspainike ja näytön lukitus on poistettu.
+- Viestinnän Laji-valikossa ovat radio, viesti ja havainto ("lähetti" on poistettu). Aiemmin lähetti-lajilla tehdyt merkinnät
+  säilyvät ennallaan: niiden valikossa ja kopiossa lukee edelleen lähetti, kunnes lajin vaihtaa.
+- OMA SIJAINTI PUHELIMESTA: TJ-sivulla Oma sijainti -kentän alla on painike "Käytä puhelimen sijaintia". Se hakee puhelimen
+  sen hetkisen sijainnin ja kirjoittaa sen omaksi sijainniksi KP34-ruudukon MGRS-koordinaattina (1 m) samaan kenttään, johon
+  sijainnin voi myös kirjoittaa käsin. Sovellus näyttää haun kellonajan ja puhelimen ilmoittaman tarkkuuden. Jos tarkkuus on
+  heikompi kuin ±50 m, viesti on punainen. Jos kentässä oli jo toinen sijainti, "Palauta edellinen" palauttaa sen.
+- Huom: GPS-häirintä muuttaa sijaintia. Puhelin ei välttämättä huomaa häirintää, ja väärä sijainti voi näyttää tarkalta.
+  Tarkista sijainti kartalta (oma sijainti näkyy kartalla kolmiona).
+- Ensimmäisellä kerralla puhelin kysyy luvan sijainnin käyttöön. Jos lupa on estetty, salli se puhelimen asetuksista:
+  Tietosuoja ja turvallisuus -> Sijaintipalvelut -> Safari-verkkosivustot. Sijainti haetaan vain painiketta painettaessa,
+  eikä sitä tallenneta muualle kuin Oma sijainti -kenttään. Paikannus ei tarvitse verkkoyhteyttä, mutta ilman verkkoa
+  ensimmäinen paikannus voi kestää pidempään.
+
 PÄIVITYS
 - Lataa GitHubiin index.html, sw.js ja manifest.webmanifest samoilla nimillä ja avaa sovellus verkossa. Kun alareunaan tulee
   ilmoitus "Uusi versio ladattu – päivitä napauttamalla", napauta sitä. Jos puhelimessa on versio 2.3 tai vanhempi,
   ilmoitusta ei vielä tule: avaa sovellus kahdesti verkossa.
-  Profiili-sivun alareunassa pitää lukea "TA-laskin web 2.8".
+  Profiili-sivun alareunassa pitää lukea "TA-laskin web 2.9".

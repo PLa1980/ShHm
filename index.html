@@ -22,7 +22,7 @@
 body.night{--bg:#000;--card:#0b0000;--line:#3a0606;--ink:#ff3b2f;--mut:#a3241c;--acc:#ff3b2f;--hot:#ff3b2f;--inp:#000}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-touch-callout:none}
-button,.hold,#lock{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button,.hold{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 body{font:16px/1.4 var(--ff);font-variant-numeric:tabular-nums;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(74px + env(safe-area-inset-bottom)) env(safe-area-inset-left);overflow-x:clip;-webkit-user-select:none;user-select:none}
 input,select,textarea{-webkit-user-select:text;user-select:text}
@@ -31,6 +31,7 @@ header h1{font-size:20px;margin:0;flex:1;letter-spacing:.02em}
 header .sub{font-size:13px;color:var(--mut);display:block;font-weight:400;letter-spacing:0}
 .ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font:700 13px/1 var(--ff)}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.ib.on{background:var(--acc);color:#14190f;border-color:var(--acc)}body.night .ib.on{background:#3a0000;color:#ff3b2f;border-color:#ff3b2f}
 main{padding:12px 14px;max-width:720px;margin:0 auto}
 section{display:none}section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
@@ -46,6 +47,7 @@ input.bad{border-color:var(--hot)}
 .btn.pri{background:var(--acc);color:#14190f;border-color:var(--acc)}
 body.night .btn.pri{background:#3a0000;color:#ff3b2f;border-color:#ff3b2f}
 .btn.warn{border-color:var(--hot);color:var(--hot)}
+.btn:disabled{opacity:.55}
 .pm{display:flex;gap:6px;margin-top:3px}.pm input{margin-top:0}.pm button{flex:none;width:44px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px var(--ff)}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
@@ -72,15 +74,10 @@ td:first-child{text-align:left}
 .tk input{min-height:40px;padding:8px;font-size:16px}
 .tk td.out{white-space:nowrap;color:var(--acc);font-weight:600}
 .pp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin-bottom:8px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(8,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(7,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{min-height:58px;border:0;background:none;color:var(--mut);font:600 10.5px var(--ff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav button{white-space:nowrap}nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
 nav button.on{color:var(--acc)}
-#lock{position:fixed;inset:0;z-index:20;background:#000;display:none;place-items:center;touch-action:none}
-#lock.on{display:grid}
-#lock .lk{color:#555;text-align:center;font-size:15px;transition:opacity .3s}
-#lock.dark .lk{opacity:0}
-#lock svg{width:120px;height:120px}
 #ring{transition:stroke-dashoffset .1s linear}
 .hold{position:relative;overflow:hidden}
 .hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--hot);opacity:.35}
@@ -207,7 +204,7 @@ body.night #kb button.go.dn{background:#6a0000;opacity:1}
 <header>
   <h1 id="ttl">Tuliasema<span class="sub" id="sub"></span></h1>
   <button class="ib" id="bNight" aria-label="Yötila">YÖ</button>
-  <button class="ib" id="bLock" aria-label="Lukitse"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+  <button class="ib" id="bProf" aria-label="Profiili" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"/><path d="M10 18v-5h4v5"/></svg></button>
 </header>
 <main>
 <!-- TULIASEMA -->
@@ -278,6 +275,9 @@ body.night #kb button.go.dn{background:#6a0000;opacity:1}
     <div class="seg" id="unitSeg"><button data-u="piiru" class="on">Piirut (6000)</button><button data-u="mil">MILS (6400)</button></div>
     <div id="tjTa">
       <label>Oma sijainti (MGRS)<input id="own" class="mono" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="35V LG 85700 72126"></label>
+      <button type="button" class="btn" id="bGps" style="margin-top:8px">Käytä puhelimen sijaintia</button>
+      <p class="note" style="margin:6px 2px 0"><b>Huom:</b> GPS-häirintä muuttaa sijaintia.</p>
+      <div class="msg" id="msgGps" hidden></div>
       <div class="grid" style="margin-top:10px">
         <label>Suunta<input id="brg" data-dash inputmode="decimal" placeholder="1350"></label>
         <label>Etäisyys (m)<input id="dist" inputmode="decimal"></label>
@@ -469,7 +469,6 @@ body.night #kb button.go.dn{background:#6a0000;opacity:1}
   <button data-s="pp"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>PP</button>
   <button data-s="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Kartta</button>
   <button data-s="msg"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg>Viestintä</button>
-  <button data-s="prof"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"/><path d="M10 18v-5h4v5"/></svg>Profiili</button>
 </nav>
 
 <button type="button" class="btn pri" id="upd" hidden>Uusi versio ladattu – päivitä napauttamalla</button>
@@ -488,10 +487,6 @@ body.night #kb button.go.dn{background:#6a0000;opacity:1}
     <div class="shl" id="shL" role="listbox"></div>
   </div>
 </div>
-
-<div id="lock"><div class="lk">
-  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#222" stroke-width="6"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="#666" stroke-width="6" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg>
-  <div id="lkTxt">LUKITTU – pidä sormea 3 s</div></div></div>
 
 <script>
 // ===== TA-laskin: laskentaydin (ballistiikka + MGRS), siirretty laitteen Lua-koodista =====
@@ -654,7 +649,7 @@ if(typeof module!=="undefined")module.exports=Core;
 </script>
 <script>
 {
-const VERSION="web 2.8";
+const VERSION="web 2.9";
 const $=id=>document.getElementById(id);
 // kenttä kiinni ennen kuin kenttien arvoja kirjoitetaan ohjelmasta tai sivu vaihtuu (avoin kenttä voi olla tyhjennettynä, ks. Ui)
 const unfocus=()=>{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();Ui.settle()};
@@ -690,11 +685,13 @@ function norm(s){const f=fresh(),str=v=>v==null?"":String(v),isO=v=>!!v&&typeof 
 st=norm(load());
 // ---------- navigointi ----------
 const TITLES={ta:"Tuliasema",kortti:"TA-kortti",tj:"Tulenjohto",pp:"Paikkapisteet",map:"Kartta",kolmio:"TA-kolmio",msg:"Viestintä",prof:"Profiili"};
-let page="ta";
-function show(s){unfocus();page=s;for(const b of $("nav").children)b.classList.toggle("on",b.dataset.s===s);
+let page="ta",back="ta";   // back: viimeisin alapalkin sivu, jolle oikean yläkulman painike palaa
+function show(s){unfocus();page=s;if(s!=="prof")back=s;Gps.check();for(const b of $("nav").children)b.classList.toggle("on",b.dataset.s===s);
+  $("bProf").classList.toggle("on",s==="prof");$("bProf").setAttribute("aria-pressed",s==="prof");
   for(const sec of document.querySelectorAll("section"))sec.classList.toggle("on",sec.id==="s-"+s);
   $("ttl").firstChild.nodeValue=TITLES[s];sub();if(s==="kortti")calcCard();if(s==="tj")calcTj();if(s==="pp")renderPts();document.body.classList.toggle("mapon",s==="map");if(s==="map")Map2.open();Notes.open(s);window.scrollTo(0,0)}
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.s)});
+$("bProf").onclick=()=>show(page==="prof"?back:"prof");   // avaa sivun; uusi napautus palaa edelliselle sivulle
 function sub(){$("sub").textContent=(st.profiles[st.cur]||{}).name||""}
 // ---------- profiilit ----------
 const PF=[["name","Nimi","text"],["drag_model","Malli","sel",["G7","G1"]],["bc","BC"],["bullet_weight_g","Paino (g)"],["muzzle_velocity","V0 (m/s)"],
@@ -831,20 +828,36 @@ $("ppList").addEventListener("change",e=>{if(e.target.dataset.f==="mgrs"&&e.targ
 $("own").addEventListener("change",()=>{if(!st.pos.own.trim())return;const v=Z(st.pos.own);if(v!==st.pos.own){st.pos.own=v;$("own").value=v;save();calcTj()}});
 for(const k of ["ppA","ppB"])$(k).addEventListener("change",()=>{const v=pid($(k).value);$(k).value=v;st.pos[k]=v;save();calcTj()});
 $("ppList").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;st.points[i][e.target.dataset.f]=e.target.value;save();checkPts()});
+// ---------- oma sijainti puhelimesta ----------
+// Puhelimen sen hetkinen sijainti omaksi sijainniksi samassa muodossa kuin käsin kirjoitettu MGRS (KP34, 1 m). Sijainti haetaan
+// vain painiketta painettaessa. Haun aika ja tarkkuus näytetään, ja edellisen oman sijainnin voi palauttaa. GPS-häirintä muuttaa
+// sijaintia: siitä on pysyvä huomautus painikkeen alla.
+const Gps=(()=>{const b=$("bGps"),m=$("msgGps"),p2=n=>String(n).padStart(2,"0");let set=null,prev="",busy=false;   // set: puhelimesta asetettu arvo
+  function say(t,err,undo){m.hidden=!t;m.textContent=t||"";m.className="msg"+(err?" err":"");
+    if(undo){const u=document.createElement("button");u.type="button";u.className="btn";u.style.marginTop="8px";u.textContent="Palauta edellinen";u.onclick=restore;m.appendChild(u)}}
+  function restore(){if(st.pos.own!==set){check();return}unfocus();st.pos.own=prev;$("own").value=prev;save();calcTj();set=null;say("Edellinen oma sijainti palautettu: "+prev)}
+  // viesti koskee puhelimesta haettua arvoa: kun oma sijainti muuttuu muuten (kirjoitus, palautus, nollaus), viesti poistuu
+  function check(){if(set!==null&&st.pos.own!==set){set=null;say("")}}
+  b.onclick=()=>{unfocus();if(busy)return;
+    if(!navigator.geolocation){say("Tämä selain ei anna puhelimen sijaintia.",1);return}
+    busy=true;b.disabled=true;say("Haetaan puhelimen sijaintia…");const was=st.pos.own;
+    navigator.geolocation.getCurrentPosition(p=>{busy=false;b.disabled=false;const c=p.coords;let v;
+        if(st.pos.own!==was){say("Oma sijainti muuttui haun aikana, joten puhelimen sijaintia ei otettu käyttöön.",1);return}
+        try{v=Z(Core.llToMgrs(c.latitude,c.longitude))}catch(e){say("Puhelimen sijaintia ei voi esittää MGRS-koordinaattina: "+e,1);return}
+        const d=new Date(),a=Math.round(c.accuracy),weak=!(a<=50);prev=was.trim()&&was!==v?was:"";
+        st.pos.own=v;$("own").value=v;save();calcTj();set=v;
+        say(`Oma sijainti puhelimesta klo ${p2(d.getHours())}.${p2(d.getMinutes())} · tarkkuus ±${isFinite(a)?a:"?"}\u00a0m`+(weak?" – heikko, tarkista sijainti":"")+(prev?`. Edellinen: ${prev}`:""),weak,!!prev)},
+      e=>{busy=false;b.disabled=false;const k=e&&e.code;
+        say(k===1?"Sijainnin käyttö on estetty. Salli se puhelimen asetuksista (Tietosuoja ja turvallisuus → Sijaintipalvelut → Safari-verkkosivustot) ja yritä uudelleen."
+          :k===3?"Sijaintia ei saatu 30 sekunnissa. Yritä uudelleen, mieluiten taivasalla.":"Sijaintia ei saatu. Yritä uudelleen, mieluiten taivasalla.",1)},
+      {enableHighAccuracy:true,timeout:30000,maximumAge:0})};
+  $("own").addEventListener("input",check);
+  return {check}})();
 // ---------- yötila ----------
 function applyNight(){unfocus();
   document.body.classList.toggle("night",!!st.night);document.querySelector('meta[name=theme-color]').content=st.night?"#000000":"#14190f";
   $("bNight").setAttribute("aria-pressed",!!st.night);Ui.sync();if(page==="map")Map2.render()}
 $("bNight").onclick=()=>{st.night=!st.night;save();applyNight()};
-// ---------- lukitus ----------
-const lock=$("lock"),ring=$("ring"),C=326.7;let hold=null,darkT=null,raf=null;
-function dimLater(){clearTimeout(darkT);darkT=setTimeout(()=>lock.classList.add("dark"),3000)}
-$("bLock").onclick=()=>{if(document.activeElement)document.activeElement.blur();lock.classList.add("on");lock.classList.remove("dark");$("lkTxt").textContent="LUKITTU – pidä sormea 3 s";ring.style.strokeDashoffset=C;dimLater()};
-function tick(){if(hold==null)return;const p=Math.min(1,(performance.now()-hold)/3000);ring.style.strokeDashoffset=C*(1-p);
-  $("lkTxt").textContent=p<1?`Pidä… ${Math.ceil(3-p*3)} s`:"";if(p>=1){hold=null;lock.classList.remove("on");return}raf=requestAnimationFrame(tick)}
-lock.addEventListener("pointerdown",e=>{e.preventDefault();clearTimeout(darkT);lock.classList.remove("dark");hold=performance.now();tick()});
-const rel=()=>{if(hold==null)return;hold=null;cancelAnimationFrame(raf);ring.style.strokeDashoffset=C;$("lkTxt").textContent="LUKITTU – pidä sormea 3 s";dimLater()};
-lock.addEventListener("pointerup",rel);lock.addEventListener("pointercancel",rel);lock.addEventListener("contextmenu",e=>e.preventDefault());
 // ---------- varmuuskopio ja nollaus ----------
 $("bExp").onclick=async()=>{const c=JSON.parse(JSON.stringify(st));if(c.map)c.map.key="";const t=JSON.stringify(c);$("bk").value=t;try{await navigator.clipboard.writeText(t);$("msgP").textContent="Tiedot kopioitu leikepöydälle"}catch(e){$("msgP").textContent="Kopioi teksti kentästä"}$("msgP").className="msg"};
 // Palautus korvaa kaiken, joten se vahvistetaan toisella painalluksella (kuten profiilin poisto). Teksti tarkistetaan jo ensimmäisellä.
@@ -1207,7 +1220,7 @@ $("kbdSel").addEventListener("change",()=>{st.kbd=$("kbdSel").value;save();apply
 return {sync,hide,settle}})();
 // ---------- viestintä ----------
 // Yksi yhteinen viestiloki. Sarakkeet: aika ja päivä (puhelimen kellosta merkinnän lisäyshetkellä), tapahtuma (vapaa teksti)
-// ja laji (radio, viesti, lähetti, havainto). Viestintä-välilehdellä näkyy koko loki. Muiden sivujen lopussa on sama loki
+// ja laji (radio, viesti, havainto). Viestintä-välilehdellä näkyy koko loki. Muiden sivujen lopussa on sama loki
 // (uusimmat merkinnät, aiemmat napautuksella) ja lisäyspainike, joten merkinnän voi tehdä miltä sivulta tahansa.
 // Merkinnät ovat lisäysjärjestyksessä taulukossa st.notes: {t: aikaleima (ms), txt: tapahtuma, k: laji}. Ne tallentuvat
 // puhelimeen muun tilan mukana ja tulevat varmuuskopioon. Kopioi vie merkinnät tekstinä leikepöydälle (liitettäväksi esim.
@@ -1215,11 +1228,13 @@ return {sync,hide,settle}})();
 // silloin valittuja rivejä, ilman valintaa Kopioi ja Jaa kaikkia merkintöjä ja Poista viimeisintä.
 // Lokin osiot tunnistetaan sivulta (.nt[data-pg]), joten sama koodi toimii, vaikka sivuja olisi vähemmän.
 const Notes=(()=>{
-const KINDS=[["radio","radio"],["viesti","viesti"],["lahetti","lähetti"],["havainto","havainto"]],MAX=2000,FEW=3;   // FEW: muiden sivujen lopussa näkyvät uusimmat
+const KINDS=[["radio","radio"],["viesti","viesti"],["havainto","havainto"]],MAX=2000,FEW=3;   // FEW: muiden sivujen lopussa näkyvät uusimmat
+// Valikosta poistettu laji: aiemmin sillä tehdyt merkinnät säilyttävät sen (näkyy rivin valikossa ja kopiossa), uusiin sitä ei voi valita.
+const OLD=[["lahetti","lähetti"]];
 const p2=n=>String(n).padStart(2,"0");
 const clock=t=>{const d=new Date(t);return p2(d.getHours())+"."+p2(d.getMinutes())};
 const day=t=>{const d=new Date(t);return d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear()};
-const kind=k=>(KINDS.find(x=>x[0]===k)||KINDS[0])[1];
+const kind=k=>(KINDS.find(x=>x[0]===k)||OLD.find(x=>x[0]===k)||KINDS[0])[1];
 const cnt=n=>n===1?"1 merkintä":n+" merkintää";
 const q=(pg,x)=>$("n-"+pg).querySelector(x);
 const sel=new Set(),wide=new Set();let arm=null,armT=0;   // valitut rivit (indeksit), sivut joilla koko loki on auki, vahvistusta odottava poisto {pg, what, key, auto}
@@ -1246,7 +1261,7 @@ function render(pg){const f=first(pg);   // textarea-tagin jälkeinen rivinvaiht
   $("nb-"+pg).innerHTML=st.notes.slice(f).map((n,j)=>{const i=f+j;return `<tr data-i="${i}"${sel.has(i)?' class="sel"':""}>`+
     `<td><button type="button" class="nts" data-nsel aria-pressed="${sel.has(i)}" aria-label="Valitse merkintä ${i+1}, ${clock(n.t)}"><b>${clock(n.t)}</b><span>${day(n.t)}</span></button></td>`+
     `<td><textarea rows="1" data-nf="txt" maxlength="2000" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="tapahtuma" aria-label="Tapahtuma, merkintä ${i+1}">\n${esc(n.txt)}</textarea></td>`+
-    `<td><label><select data-nf="k" aria-label="Laji, merkintä ${i+1}">${KINDS.map(([v,l])=>`<option value="${v}"${v===n.k?" selected":""}>${l}</option>`).join("")}</select></label></td></tr>`}).join("");
+    `<td><label><select data-nf="k" aria-label="Laji, merkintä ${i+1}">${KINDS.concat(OLD.filter(x=>x[0]===n.k)).map(([v,l])=>`<option value="${v}"${v===n.k?" selected":""}>${l}</option>`).join("")}</select></label></td></tr>`}).join("");
   view(pg,null);labels(pg);Ui.sync();fitAll(pg)}
 function add(pg){if(st.notes.length>=MAX){say(pg,`Merkintöjä on jo ${MAX} – poista vanhoja ennen uuden lisäämistä`,1);return}
   unfocus();disarm();sel.clear();st.notes.push({t:Date.now(),txt:"",k:KINDS[0][0]});save();render(pg);say(pg,"");

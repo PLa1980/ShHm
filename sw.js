@@ -1,7 +1,7 @@
 // TA-laskin: sovellus ja tallennetut karttaruudut välimuistista -> toimii ilman verkkoa
 // Saman GitHub-tilin sovelluksilla on sama osoite (pla1980.github.io) ja yhteinen välimuistitila. Siksi välimuistin nimessä on
 // sovelluksen oma polku (esim. /PST/), ja päivittyessään sovellus poistaa vain omat vanhat välimuistinsa.
-const P="ta-laskin-web-"+new URL(self.registration.scope).pathname,C=P+"2.8",T="ta-tiles-1",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
+const P="ta-laskin-web-"+new URL(self.registration.scope).pathname,C=P+"2.9",T="ta-tiles-1",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 // Tiedostot haetaan aina palvelimelta eikä selaimen HTTP-välimuistista (GitHub Pages sallii 10 min välimuistin), jotta päivitys
 // ei tallenna vanhaa index.html:ää uuden version välimuistiin.
 const R=()=>F.map(u=>new Request(u,{cache:"reload"}));
